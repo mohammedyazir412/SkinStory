@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-brand: var(--font-cinzel);
+
+  --color-charcoal: #2D2926;
+  --color-cream: #FFFDF5;
+  --color-gold-light: #FCF6BA;
+  --color-gold-primary: #D4AF37;
+  --color-gold-dark: #B8860B;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Custom Gold Gradient Utility */
+/* Custom Gold Gradient Utility */
+.bg-gold-gradient {
+  background-image: linear-gradient(135deg, #D4AF37 0%, #FCF6BA 50%, #B8860B 100%);
 }
 
+.text-gold-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, #D4AF37 0%, #FCF6BA 50%, #B8860B 100%);
+}
+
+.border-gold-gradient {
+  border-image: linear-gradient(135deg, #D4AF37 0%, #FCF6BA 50%, #B8860B 100%) 1;
+}
+
+/* Reset and Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
 }
