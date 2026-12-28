@@ -1,0 +1,99 @@
+# Builds the site and uploads it to Hostinger on every push to main.
+#
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Optional: FTP_SERVER_DIR, if the FTP account does not open directly in public_html.
+#   It must end with a slash, for example: public_html/
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test only (connects and lists the changes, uploads nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never let two uploads run at the same time
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - name: Check the FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The $name secret is missing. Add it in Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npx next build --webpack
+
+      - name: Check the build before uploading
+        run: |
+          for page in index.html services/index.html about/index.html k2-academy/index.html contact/index.html sitemap.xml; do
+            test -s "out/$page" || { echo "::error::out/$page is missing"; exit 1; }
+          done
+          echo "${{ github.sha }}" > out/version.txt
+
+      # Pinned to the exact v4.4.0 commit, because this step receives the FTP password
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          dry-run: ${{ env.DRY_RUN }}
+          timeout: 120000
+          # .htaccess is left out so the server's own copy is never overwritten
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.htaccess
+
+      - name: Confirm the live site was updated
+        if: env.DRY_RUN != 'true'
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            live=$(curl -fsSL --max-time 20 "https://skinstoryaesthetics.com/version.txt?v=${{ github.sha }}" || true)
+            if [ "$live" = "${{ github.sha }}" ]; then
+              echo "The new version is live."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The files were uploaded, but the live site did not change. The FTP account probably opens in a different folder: set the FTP_SERVER_DIR secret."
+          exit 1
