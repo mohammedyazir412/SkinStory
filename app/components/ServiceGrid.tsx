@@ -1,99 +1,103 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Layers } from 'lucide-react';
+import Reveal from './Reveal';
 import { FemaleDoctorIcon } from './icons/FemaleDoctorIcon';
 import { HairCareIcon } from './icons/HairCareIcon';
 import { SkinCareIcon } from './icons/SkinCareIcon';
 import { LipCareIcon } from './icons/LipCareIcon';
 import { LaserIcon } from './icons/LaserIcon';
-import { AcademyIcon } from './icons/AcademyIcon';
 
 const services = [
     {
-        id: 'skin',
         title: 'Skin Care Treatment',
-        description: 'Advanced treatments for acne, pigmentation, and anti-aging. Reveal your natural radiance with our expert dermatological care.',
+        description: 'Care for pimples, sun tan, dark neck, dull skin and fine lines, along with HydraFacial and gold facials.',
         icon: SkinCareIcon,
-        href: '/skin-care'
+        image: '/images/opt/advance-clean-up.webp',
+        href: '/skin-care',
     },
     {
-        id: 'hair',
         title: 'Hair Solutions',
-        description: 'Restorative therapies for hair loss and scalp health. From PRP to customized maintenance plans for lush hair.',
+        description: 'Help for hair fall and dandruff, plus hair spa, keratin, smoothening and rebonding.',
         icon: HairCareIcon,
-        href: '/hair-care'
+        image: '/images/opt/keratin-treatment.webp',
+        href: '/hair-care',
     },
     {
-        id: 'body',
         title: 'Body Treatment',
-        description: 'Non-invasive body contouring and fat reduction treatments designed to sculpt and define your silhouette.',
+        description: 'Manicure and pedicure, tan removal for hands and feet, and care for cracked heels.',
         icon: FemaleDoctorIcon,
-        href: '/body-care'
+        image: '/images/opt/spa-manicure-treatment.webp',
+        href: '/body-care',
     },
     {
-        id: 'lip',
         title: 'Lip Treatment',
-        description: 'Enhance your smile with lip fillers, hydration boost, and pigmentation correction for fuller, rosier lips.',
+        description: 'Care for dark lips, uneven lip colour, dryness and flaky skin.',
         icon: LipCareIcon,
-        href: '/lip-care'
+        image: '/images/opt/lip-lightening-treatment.webp',
+        href: '/lip-care',
     },
     {
-        id: 'laser',
-        title: 'Laser & Peeling Treatment',
-        description: 'Pain-free laser hair reduction and precision skin resurfacing using world-class FDA-approved technology.',
+        title: 'Laser Treatment',
+        description: 'Laser care for pigmentation, dark spots, uneven tone and fine lines, after a consultation.',
         icon: LaserIcon,
-        href: '/laser-treatment'
+        image: '/images/opt/laser-whitening-treatment.webp',
+        href: '/laser-treatment',
     },
     {
-        id: 'academy',
-        title: 'Skin Story Academy',
-        description: 'Comprehensive courses in cosmetology and aesthetics. Empowering the next generation of skin experts.',
-        icon: AcademyIcon,
-        highlight: true,
-        href: '/academy'
-    }
+        title: 'Peeling Treatment',
+        description: 'Chemical peels for pimples, dark spots and dullness, plus gentle lip and heel peels.',
+        icon: Layers,
+        image: '/images/peeling-tile.webp',
+        href: '/peeling',
+    },
 ];
 
 export default function ServiceGrid() {
     return (
-        <section id="services" className="py-24 bg-white relative">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-dark/20 to-transparent"></div>
+        <section id="services" className="py-20 lg:py-28 bg-white">
+            <div className="container mx-auto px-5 sm:px-6">
+                <Reveal className="max-w-2xl mb-12 lg:mb-16">
+                    <h2 className="text-4xl md:text-5xl text-charcoal leading-tight">Skin, hair and laser treatments in Madurai</h2>
+                    <p className="mt-4 text-gray-600 text-lg leading-relaxed">Choose a service to see every treatment we offer at our Anna Nagar clinic.</p>
+                </Reveal>
 
-            <div className="container mx-auto px-6">
-                <div className="text-center mb-16 max-w-2xl mx-auto">
-                    <span className="text-gold-dark text-xs font-bold tracking-widest uppercase mb-3 block">Our Expertise</span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-charcoal mb-6">Curated Aesthetic Services</h2>
-                    <p className="text-gray-600 font-light">Combining medical expertise with artistic precision to deliver results that look and feel natural.</p>
-                </div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {services.map((service, index) => (
-                        <motion.div
-                            key={service.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1 }}
-                            whileHover={{ y: -10 }}
-                            className={`
-                        relative bg-cream p-8 rounded-2xl transition-all duration-300 border
-                        ${service.highlight ? 'border-gold-primary/30 bg-gold-light/10' : 'border-gold-primary/30 hover:border-gold-primary'}
-                        hover:shadow-2xl hover:shadow-gold-light/20 group
-                    `}
-                        >
-                            <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm group-hover:bg-gold-gradient transition-all duration-300">
-                                <service.icon size={26} className="text-gold-primary group-hover:text-charcoal" />
-                            </div>
-
-                            <h3 className="text-xl font-serif text-charcoal mb-4 group-hover:text-gold-dark transition-colors">{service.title}</h3>
-                            <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">{service.description}</p>
-
-                            <a href={service.href} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-charcoal hover:text-gold-primary transition-colors">
-                                Learn More <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
-                        </motion.div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    {services.map(({ title, description, icon: Icon, image, href }, index) => (
+                        <Reveal key={href} delay={(index % 3) * 0.12} className="h-full">
+                            <Link href={href} className="group flex flex-col h-full bg-cream rounded-2xl overflow-hidden border border-gold-primary/25 hover:border-gold-primary hover:shadow-2xl hover:shadow-gold-primary/15 hover:-translate-y-1.5 transition-all duration-500">
+                                <span className="relative block h-48 sm:h-52 overflow-hidden">
+                                    <Image src={image} alt="" fill className="object-cover group-hover:scale-108 transition-transform duration-700" />
+                                </span>
+                                <div className="relative flex flex-col flex-grow px-6 pb-6 pt-10">
+                                    <span className="absolute -top-7 left-6 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-md text-gold-dark group-hover:bg-gold-gradient group-hover:text-charcoal transition-colors duration-300">
+                                        <Icon size={26} />
+                                    </span>
+                                    <h3 className="text-2xl text-charcoal">{title}</h3>
+                                    <span className="mt-3 text-gray-600 leading-relaxed flex-grow">{description}</span>
+                                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-gold-dark">
+                                        Learn more
+                                        <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" aria-hidden="true" />
+                                    </span>
+                                </div>
+                            </Link>
+                        </Reveal>
                     ))}
                 </div>
+
+                <Reveal className="mt-6 lg:mt-8">
+                    <Link href="/academy" className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-6 overflow-hidden rounded-2xl bg-charcoal px-7 py-9 sm:px-10 lg:px-12">
+                        <Image src="/images/opt/clinic-interior.webp" alt="" fill className="object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000" />
+                        <div className="relative">
+                            <h3 className="text-3xl text-white"><span className="font-brand">K² Academy</span></h3>
+                            <span className="mt-3 block max-w-xl text-gray-200 text-lg leading-relaxed">Cosmetology and beautician courses in Madurai, for the next generation of skin and beauty experts.</span>
+                        </div>
+                        <span className="relative shrink-0 inline-flex items-center gap-2 font-semibold text-gold-light">
+                            Visit the academy
+                            <ArrowRight size={18} className="group-hover:translate-x-1.5 transition-transform" aria-hidden="true" />
+                        </span>
+                    </Link>
+                </Reveal>
             </div>
         </section>
     );

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronRight } from 'lucide-react';
+import { X, ChevronRight, Layers } from 'lucide-react';
 import Link from 'next/link';
 import { FemaleDoctorIcon } from './icons/FemaleDoctorIcon';
 import { HairCareIcon } from './icons/HairCareIcon';
@@ -41,16 +41,23 @@ const services = [
     },
     {
         id: 'laser',
-        title: 'Laser & Peeling',
+        title: 'Laser Treatment',
         icon: LaserIcon,
         href: '/laser-treatment',
         description: 'Smooth & Clear'
     },
     {
+        id: 'peeling',
+        title: 'Peeling',
+        icon: Layers,
+        href: '/peeling',
+        description: 'Smooth & Fresh'
+    },
+    {
         id: 'academy',
-        title: 'Academy',
+        title: 'K² Academy',
         icon: AcademyIcon,
-        href: '#academy',
+        href: '/academy',
         description: 'Learn from Experts'
     }
 ];
@@ -89,6 +96,8 @@ export default function ServicePopup({ isOpen, onClose }: ServicePopupProps) {
                                 <p className="text-xs text-gold-dark uppercase tracking-widest mt-1">Select a Service</p>
                             </div>
                             <button
+                                type="button"
+                                aria-label="Close treatments"
                                 onClick={onClose}
                                 className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
                             >
@@ -110,12 +119,12 @@ export default function ServicePopup({ isOpen, onClose }: ServicePopupProps) {
                                         transition={{ delay: index * 0.05 + 0.2 }}
                                         className="group p-4 rounded-xl hover:bg-gold-light/10 transition-colors border border-transparent hover:border-gold-primary/20 flex items-center gap-4 cursor-pointer"
                                     >
-                                        <div className="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold-primary group-hover:bg-gold-primary group-hover:text-charcoal transition-colors duration-300 shadow-sm">
+                                        <div className="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold-dark group-hover:bg-gold-primary group-hover:text-charcoal transition-colors duration-300 shadow-sm">
                                             <service.icon size={20} />
                                         </div>
                                         <div className="flex-1">
                                             <h4 className="font-serif text-charcoal text-lg group-hover:text-gold-dark transition-colors">{service.title}</h4>
-                                            <p className="text-xs text-gray-500 font-light">{service.description}</p>
+                                            <p className="text-sm text-gray-600">{service.description}</p>
                                         </div>
                                         <ChevronRight size={16} className="text-gray-300 group-hover:text-gold-primary group-hover:translate-x-1 transition-all" />
                                     </motion.div>
@@ -126,7 +135,7 @@ export default function ServicePopup({ isOpen, onClose }: ServicePopupProps) {
                         {/* Footer */}
                         <div className="p-6 bg-charcoal text-white mt-auto">
                             <p className="text-sm opacity-80 mb-3 font-light">Not sure what you need?</p>
-                            <a href="tel:+917418623366" className="block w-full text-center py-3 rounded-lg border border-gold-primary text-gold-primary hover:bg-gold-primary hover:text-charcoal transition-colors uppercase text-xs tracking-widest font-bold">
+                            <a href="tel:+917418623366" className="block w-full text-center py-3 rounded-lg border border-gold-primary text-gold-primary hover:bg-gold-primary hover:text-charcoal transition-colors font-bold">
                                 Book Consultation
                             </a>
                         </div>

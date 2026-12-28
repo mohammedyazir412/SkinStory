@@ -77,7 +77,7 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="bg-white/80 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-white shadow-2xl relative overflow-hidden">
+        <div className="bg-white/80 backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-gold-primary/20 shadow-2xl shadow-gold-primary/10 relative overflow-hidden">
             {/* Decorative Glow */}
             <div className="absolute -top-20 -right-20 w-40 h-40 bg-gold-primary/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -128,8 +128,7 @@ export default function ContactForm() {
             </AnimatePresence>
 
             <div className="text-center mb-5 sm:mb-6 md:mb-8 relative z-10">
-                <h3 className="text-xl sm:text-2xl font-serif text-charcoal mb-1 sm:mb-2">Send Us a Message</h3>
-                <p className="text-gold-dark text-[10px] sm:text-xs font-bold uppercase tracking-widest">We&apos;d Love to Hear From You</p>
+                <h2 className="text-3xl text-charcoal">Send Us a Message</h2>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 relative z-10 transition-opacity duration-300" style={{ opacity: isLoading || showSuccess ? 0.2 : 1 }}>
@@ -140,8 +139,10 @@ export default function ContactForm() {
                     </div>
                     <input
                         type="text"
-                        className={`w-full bg-white border-2 ${errors.name ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
+                        className={`w-full bg-white border-2 ${errors.name ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
                         placeholder="Your Full Name"
+                        aria-label="Your full name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => {
                             const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
@@ -151,6 +152,7 @@ export default function ContactForm() {
                     />
                     {errors.name && <span className="absolute right-4 sm:right-6 top-3 sm:top-4 text-red-500"><AlertCircle size={16} className="sm:w-[18px] sm:h-[18px]" /></span>}
                 </div>
+                {errors.name && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.name}</p>}
 
                 {/* Phone Input */}
                 <div className="relative group">
@@ -159,8 +161,10 @@ export default function ContactForm() {
                     </div>
                     <input
                         type="tel"
-                        className={`w-full bg-white border-2 ${errors.phone ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
+                        className={`w-full bg-white border-2 ${errors.phone ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
                         placeholder="Phone Number"
+                        aria-label="Phone number"
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => {
                             const val = e.target.value.replace(/\D/g, '');
@@ -170,6 +174,7 @@ export default function ContactForm() {
                     />
                     {errors.phone && <span className="absolute right-4 sm:right-6 top-3 sm:top-4 text-red-500"><AlertCircle size={16} className="sm:w-[18px] sm:h-[18px]" /></span>}
                 </div>
+                {errors.phone && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.phone}</p>}
 
                 {/* Email Input (Optional) */}
                 <div className="relative group">
@@ -178,8 +183,10 @@ export default function ContactForm() {
                     </div>
                     <input
                         type="email"
-                        className={`w-full bg-white border-2 ${errors.email ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
+                        className={`w-full bg-white border-2 ${errors.email ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-full py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
                         placeholder="Email Address (Optional)"
+                        aria-label="Email address, optional"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => {
                             setFormData({ ...formData, email: e.target.value });
@@ -188,6 +195,7 @@ export default function ContactForm() {
                     />
                     {errors.email && <span className="absolute right-4 sm:right-6 top-3 sm:top-4 text-red-500"><AlertCircle size={16} className="sm:w-[18px] sm:h-[18px]" /></span>}
                 </div>
+                {errors.email && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.email}</p>}
 
                 {/* Message Textarea */}
                 <div className="relative group">
@@ -195,8 +203,9 @@ export default function ContactForm() {
                         <MessageSquare className="text-gold-dark/50 group-focus-within:text-gold-primary transition-colors w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <textarea
-                        className={`w-full bg-white border-2 ${errors.message ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-xl sm:rounded-2xl py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 resize-none`}
+                        className={`w-full bg-white border-2 ${errors.message ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-xl sm:rounded-2xl py-3 sm:py-4 pl-11 sm:pl-14 pr-5 sm:pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 resize-none`}
                         placeholder="How can we help you?"
+                        aria-label="How can we help you?"
                         rows={3}
                         value={formData.message}
                         onChange={(e) => {
@@ -206,12 +215,13 @@ export default function ContactForm() {
                     />
                     {errors.message && <span className="absolute right-4 sm:right-6 top-3 sm:top-4 text-red-500"><AlertCircle size={16} className="sm:w-[18px] sm:h-[18px]" /></span>}
                 </div>
+                {errors.message && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.message}</p>}
 
                 {/* Submit Button */}
                 <button
                     type="submit"
                     disabled={isLoading || showSuccess}
-                    className="w-full bg-gold-gradient text-charcoal font-bold py-3.5 sm:py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all uppercase tracking-wider sm:tracking-widest text-[11px] sm:text-xs flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-gold-gradient text-charcoal font-bold py-3.5 sm:py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all text-base flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <span>{isLoading ? 'Sending...' : 'Send Message'}</span>
                     {!isLoading && !showSuccess && <ChevronRight size={14} className="sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />}

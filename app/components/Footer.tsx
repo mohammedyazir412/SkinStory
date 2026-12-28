@@ -1,36 +1,81 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Reveal from './Reveal';
+import SocialLinks from './SocialLinks';
+import { serviceLinks, site } from '../lib/site';
+
+const clinicLinks = [
+    { title: 'Home', path: '/' },
+    { title: 'About', path: '/about' },
+    { title: 'Services', path: '/services' },
+    { title: 'K² Academy', path: '/academy' },
+    { title: 'Contact Us', path: '/contact' },
+];
+
+const linkClass = 'inline-block py-2 text-[#EDE6DA] hover:text-gold-light hover:translate-x-1 transition-all duration-300';
+const headingClass = 'text-2xl text-gold-light mb-3';
 
 export default function Footer() {
     return (
-        <footer className="bg-[#1a1816] border-t border-white/5 py-16">
-            <div className="container mx-auto px-6 flex flex-col items-start md:items-center">
+        <footer className="bg-gradient-to-br from-[#38332e] via-[#171513] to-black text-[#EDE6DA]">
+            <div className="h-1 bg-gold-gradient" />
+            <div className="lg:grid lg:grid-cols-[2fr_3fr]">
+                <div className="flex items-center justify-center px-5 py-14 lg:py-20 border-b lg:border-b-0 lg:border-r border-gold-primary/25">
+                    <Reveal from="scale" className="flex flex-col items-center text-center">
+                        <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-gold-primary bg-white shadow-xl">
+                            <Image src="/images/logo-small.webp" alt="" fill className="object-contain p-3" />
+                        </div>
+                        <p className="mt-6 font-brand text-4xl sm:text-5xl leading-tight text-gold-gradient">Skin Story</p>
+                        <p className="mt-2 flex items-center gap-3 text-lg text-gold-light">
+                            <span className="w-8 h-0.5 bg-gold-gradient" />
+                            Aesthetic Clinic
+                            <span className="w-8 h-0.5 bg-gold-gradient" />
+                        </p>
+                        <div className="mt-8"><SocialLinks dark /></div>
+                    </Reveal>
+                </div>
 
-                <div className="mb-8 p-1 border border-gold-dark/30 rounded-full">
-                    <div className="relative w-20 h-20 rounded-full overflow-hidden border border-gold-primary/50 bg-white">
-                        <Image src="/images/logo.png" alt="Skin Story Logo" fill className="object-contain p-2" />
+                <div className="px-5 sm:px-10 lg:px-16 py-14 lg:py-20 max-w-4xl">
+                    <div className="grid sm:grid-cols-[2fr_1fr] gap-10">
+                        <nav aria-labelledby="footer-services">
+                            <h2 id="footer-services" className={headingClass}>Our Services</h2>
+                            <ul className="grid grid-cols-2 gap-x-6">
+                                {serviceLinks.map(({ title, path }) => (
+                                    <li key={path}><Link href={path} className={linkClass}>{title}</Link></li>
+                                ))}
+                            </ul>
+                        </nav>
+                        <nav aria-labelledby="footer-clinic">
+                            <h2 id="footer-clinic" className={headingClass}>Our Clinic</h2>
+                            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-6">
+                                {clinicLinks.map(({ title, path }) => (
+                                    <li key={path}><Link href={path} className={linkClass}>{title}</Link></li>
+                                ))}
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <div className="mt-10 pt-10 border-t border-gold-primary/25 grid sm:grid-cols-[2fr_1fr] gap-10">
+                        <div>
+                            <h2 className={headingClass}>Visit Us</h2>
+                            <a href={site.mapHref} target="_blank" rel="noopener noreferrer" className="inline-block leading-relaxed text-[#EDE6DA] hover:text-gold-light transition-colors">
+                                80 Feet Road Anna Nagar,<br />Madurai, Tamil Nadu 625020
+                            </a>
+                            <a href={site.phoneHref} className="mt-3 block w-fit text-2xl font-medium text-white hover:text-gold-light transition-colors">{site.phoneLabel}</a>
+                            <a href={`mailto:${site.email}`} className="mt-1 block w-fit py-1 break-all text-[#EDE6DA] hover:text-gold-light transition-colors">{site.email}</a>
+                        </div>
+                        <div>
+                            <h2 className={headingClass}>Hours</h2>
+                            <p className="leading-relaxed text-[#EDE6DA]">Mon - Sat<br />10 AM - 7 PM</p>
+                            <p className="mt-3 leading-relaxed text-[#EDE6DA]">Sunday<br />By Appointment</p>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <p className="font-brand text-3xl text-white mb-2 tracking-wide">Skin Story</p>
-                <p className="text-gold-light/60 text-xs uppercase tracking-[0.3em] mb-4">AESTHETIC CLINIC</p>
-                <div className="flex items-center gap-4 text-gold-primary/80 text-[10px] uppercase tracking-widest mb-10">
-                    <span className="h-px w-8 bg-gold-primary/30"></span>
-                    <span>Skin - Hair - Laser - Academy</span>
-                    <span className="h-px w-8 bg-gold-primary/30"></span>
-                </div>
-
-                <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 text-xs text-gray-400 uppercase tracking-widest mb-12">
-                    <a href="/#services" className="hover:text-gold-primary transition-colors">Services</a>
-                    <a href="/#about" className="hover:text-gold-primary transition-colors">About</a>
-                    <Link href="/academy" className="hover:text-gold-primary transition-colors">Academy</Link>
-                    <Link href="/contact" className="hover:text-gold-primary transition-colors">Contact Us</Link>
-                </div>
-
-                <div className="w-full max-w-xs h-px bg-white/10 mb-8 self-start md:self-center"></div>
-
-                <p className="text-gray-600 text-xs text-left md:text-center">
-                    © {new Date().getFullYear()} Skin Story Aesthetic Clinic. All rights reserved. <br />
+            <div className="bg-gold-gradient">
+                <p className="px-20 sm:px-24 py-5 text-center text-sm text-charcoal">
+                    © {new Date().getFullYear()} Skin Story Aesthetic Clinic. All rights reserved.
                 </p>
             </div>
         </footer>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useRef } from 'react';
 import { User, Phone, Sparkles, ChevronRight, Calendar, Clock, AlertCircle, Loader2, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -25,15 +27,16 @@ export default function AppointmentForm() {
 
     const services = [
         'Skin Care', 'Hair Care', 'Body Treatment',
-        'Lip Care', 'Laser Treatment'
+        'Lip Care', 'Laser Treatment', 'Peeling'
     ];
 
     const treatmentOptions: Record<string, string[]> = {
         'Skin Care': ['HydraFacial', 'Whitening Treatment', 'Neck Black Treatment', 'Anti-Ageing Treatment', 'Detan Treatment', 'Pimple Treatment', 'Advance Clean Up', 'Peel Off Mask', 'Gold Glow', 'Carbon Laser'],
         'Hair Care': ['Hair Spa', 'Dandruff Treatment', 'Hair Fall Treatment', 'Keratin Treatment', 'Smoothening & Straightening', 'Rebonding', 'Lice Treatment', 'Botox Treatment', 'Nano Plastia'],
         'Body Treatment': ['Pedicure', 'Paraffin Pedicure', 'Instant Detan Pedicure', 'Heel Peel', 'Spa Manicure', 'Paraffin Manicure', 'Anti Tan Manicure', 'Advance Manicure'],
-        'Lip Care': ['Lip Pigmentation', 'Lip Lightening', 'Lip Hydration'],
-        'Laser Treatment': ['Laser Whitening', 'Advance Laser Whitening', 'Laser Pigmentation', 'Advance Laser Pigmentation', 'Laser Anti Ageing', 'Advance Anti Ageing']
+        'Lip Care': ['Lip Pigmentation', 'Lip Lightening', 'Lip Hydration', 'Lip Peeling'],
+        'Laser Treatment': ['Laser Whitening', 'Advance Laser Whitening', 'Laser Pigmentation', 'Advance Laser Pigmentation', 'Laser Anti Ageing', 'Advance Anti Ageing'],
+        'Peeling': ['Mandelic Peel', 'Salicylic Acid Peel', 'Glycolic Peel', 'Pigment Peel', 'Post Peel Neutraliser', 'Lip Peeling', 'Peel Off Mask', 'Laser & Peel Whitening', 'Heel Peel']
     };
 
     const dateInputRef = useRef<HTMLInputElement>(null);
@@ -104,7 +107,7 @@ export default function AppointmentForm() {
     };
 
     return (
-        <div className="bg-white/80 backdrop-blur-md p-8 rounded-3xl border border-white shadow-2xl sticky top-24 relative overflow-hidden min-h-[600px]">
+        <div className="bg-white/80 backdrop-blur-md p-5 sm:p-8 rounded-3xl border border-gold-primary/20 shadow-2xl shadow-gold-primary/10 relative overflow-hidden">
             {/* Decorative Glow */}
             <div className="absolute -top-20 -right-20 w-40 h-40 bg-gold-primary/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -155,8 +158,7 @@ export default function AppointmentForm() {
             </AnimatePresence>
 
             <div className="text-center mb-8 relative z-10">
-                <h3 className="text-2xl font-serif text-charcoal mb-2">Book Appointment</h3>
-                <p className="text-gold-dark text-xs font-bold uppercase tracking-widest">Start Your Journey</p>
+                <h3 className="text-3xl text-charcoal">Start your journey</h3>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6 relative z-10 transition-opacity duration-300" style={{ opacity: isLoading || showSuccess ? 0.2 : 1 }}>
@@ -167,8 +169,10 @@ export default function AppointmentForm() {
                     </div>
                     <input
                         type="text"
-                        className={`w-full bg-white border-2 ${errors.name ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-full py-4 pl-14 pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
+                        className={`w-full bg-white border-2 ${errors.name ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-full py-4 pl-14 pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
                         placeholder="Your Full Name"
+                        aria-label="Your full name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => {
                             const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
@@ -178,6 +182,7 @@ export default function AppointmentForm() {
                     />
                     {errors.name && <span className="absolute right-6 top-4 text-red-500"><AlertCircle size={18} /></span>}
                 </div>
+                {errors.name && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.name}</p>}
 
                 {/* Phone Input */}
                 <div className="relative group">
@@ -186,8 +191,10 @@ export default function AppointmentForm() {
                     </div>
                     <input
                         type="tel"
-                        className={`w-full bg-white border-2 ${errors.phone ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-400 text-sm rounded-full py-4 pl-14 pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
+                        className={`w-full bg-white border-2 ${errors.phone ? 'border-red-400' : 'border-gold-primary/20'} focus:border-gold-primary/50 text-charcoal placeholder-gray-500 text-base rounded-full py-4 pl-14 pr-6 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300`}
                         placeholder="Phone Number"
+                        aria-label="Phone number"
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => {
                             const val = e.target.value.replace(/\D/g, '');
@@ -197,9 +204,10 @@ export default function AppointmentForm() {
                     />
                     {errors.phone && <span className="absolute right-6 top-4 text-red-500"><AlertCircle size={18} /></span>}
                 </div>
+                {errors.phone && <p role="alert" className="-mt-3 pl-5 text-sm text-red-700">{errors.phone}</p>}
 
                 {/* Date & Time Row */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="relative group">
                         <div
                             className="absolute inset-y-0 left-0 pl-5 flex items-center cursor-pointer z-10"
@@ -210,7 +218,8 @@ export default function AppointmentForm() {
                         <input
                             ref={dateInputRef}
                             type="date"
-                            className="w-full bg-white border-2 border-gold-primary/20 focus:border-gold-primary/50 text-charcoal text-sm rounded-full py-4 pl-12 pr-4 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 appearance-none uppercase [&::-webkit-calendar-picker-indicator]:hidden"
+                            aria-label="Preferred date"
+                            className="w-full bg-white border-2 border-gold-primary/20 focus:border-gold-primary/50 text-charcoal text-base rounded-full py-4 pl-12 pr-4 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 appearance-none uppercase [&::-webkit-calendar-picker-indicator]:hidden"
                             value={formData.date}
                             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                         />
@@ -220,7 +229,8 @@ export default function AppointmentForm() {
                             <Clock className="text-gold-dark/50 group-focus-within:text-gold-primary transition-colors" size={20} />
                         </div>
                         <select
-                            className="w-full bg-white border-2 border-gold-primary/20 focus:border-gold-primary/50 text-charcoal text-sm rounded-full py-4 pl-12 pr-8 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 appearance-none cursor-pointer"
+                            aria-label="Preferred time"
+                            className="w-full bg-white border-2 border-gold-primary/20 focus:border-gold-primary/50 text-charcoal text-base rounded-full py-4 pl-12 pr-8 outline-none shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] focus:shadow-[0_0_20px_-5px_rgba(212,175,55,0.4)] transition-all duration-300 appearance-none cursor-pointer"
                             value={formData.time}
                             onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                         >
@@ -237,18 +247,19 @@ export default function AppointmentForm() {
 
                 {/* Service Selection */}
                 <div className="pt-2">
-                    <label className="block text-center text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Select Treatments</label>
+                    <p className="font-semibold text-charcoal mb-3">Select treatments</p>
                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
                         {services.map((service) => (
                             <button
                                 key={service}
                                 type="button"
+                                aria-pressed={formData.service === service}
                                 onClick={() => setFormData({ ...formData, service })}
                                 className={`
-                                    py-3 px-2 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all duration-300 border
+                                    py-3 px-2 rounded-full text-sm font-semibold transition-all duration-300 border
                                     ${formData.service === service
                                         ? 'bg-gold-gradient text-charcoal border-transparent shadow-[0_0_15px_-3px_rgba(212,175,55,0.5)] scale-105'
-                                        : 'bg-white text-gray-500 border-gold-primary/20 hover:border-gold-primary/30 hover:shadow-lg'}
+                                        : 'bg-white text-gray-700 border-gold-primary/40 hover:border-gold-primary/30 hover:shadow-lg'}
                                 `}
                             >
                                 {service}
@@ -266,15 +277,16 @@ export default function AppointmentForm() {
                                 exit={{ opacity: 0, height: 0 }}
                                 className="overflow-hidden"
                             >
-                                <label className="block text-center text-xs font-bold uppercase tracking-wider text-gold-dark mb-4">Select Procedures for {formData.service}</label>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                                <p className="font-semibold text-charcoal mb-3">Select procedures for {formData.service}</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
                                     {treatmentOptions[formData.service].map((treatment) => (
                                         <button
                                             key={treatment}
                                             type="button"
+                                            aria-pressed={formData.treatments.includes(treatment)}
                                             onClick={() => toggleTreatment(treatment)}
                                             className={`
-                                                py-2.5 px-3 rounded-xl text-[11px] font-medium text-left transition-all duration-200 border flex items-center justify-between
+                                                py-3 px-3 rounded-xl text-sm font-medium text-left transition-all duration-200 border flex items-center justify-between
                                                 ${formData.treatments.includes(treatment)
                                                     ? 'bg-charcoal text-white border-charcoal shadow-md'
                                                     : 'bg-gray-50 text-gray-600 border-transparent hover:bg-gold-light/10 hover:text-charcoal'}
@@ -299,7 +311,7 @@ export default function AppointmentForm() {
                             exit={{ opacity: 0, y: 10 }}
                             className="bg-gray-50/80 p-4 rounded-2xl border border-gray-100"
                         >
-                            <label className="block text-xs font-bold uppercase tracking-wider text-charcoal mb-3">Selected Services ({formData.treatments.length})</label>
+                            <p className="font-semibold text-charcoal mb-3">Selected ({formData.treatments.length})</p>
                             <div className="flex flex-wrap gap-2">
                                 {formData.treatments.map((item) => (
                                     <span key={item} className="bg-white border border-gold-primary/20 text-charcoal pl-3 pr-2 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide shadow-sm flex items-center gap-2">
@@ -323,7 +335,7 @@ export default function AppointmentForm() {
                     <button
                         type="submit"
                         disabled={isLoading || showSuccess}
-                        className="w-full bg-gold-gradient text-charcoal font-bold py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-gold-gradient text-charcoal font-bold py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all text-base flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <span>{isLoading ? 'Processing...' : 'Confirm Booking'}</span>
                         {!isLoading && !showSuccess && <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />}

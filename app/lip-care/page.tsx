@@ -1,129 +1,72 @@
-'use client';
+import ServicePage, { type Treatment } from '../components/ServicePage';
+import { pageMeta } from '../lib/seo';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import Link from 'next/link';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import FloatingContact from '../components/FloatingContact';
-import ServiceSidebar from '../components/ServiceSidebar';
-import AppointmentForm from '../components/AppointmentForm';
+export const metadata = pageMeta(
+    "/lip-care/",
+    "Lip Pigmentation Treatment in Madurai | Skin Story",
+    "Dark lips, lip pigmentation, dryness and peeling treated at Skin Story Aesthetic Clinic, 80 Feet Road, Anna Nagar, Madurai. Call 74186 23366.",
+);
 
-const treatments = [
+const treatments: Treatment[] = [
     {
         id: 1,
         title: "Lip Pigmentation Treatment",
-        description: "A targeted clinical procedure to reduce dark spots and uneven patches on the lips caused by environmental factors. Restores even tone.",
-        image: "/images/Lip_Pigmentation_Treatment.jpg"
+        description: "For dark spots and uneven patches on the lips, helping them look more even in colour.",
+        image: "/images/opt/lip-pigmentation-treatment.webp"
     },
     {
         id: 2,
         title: "Lip Lightening Treatment",
-        description: "Advanced therapy designed to gently lighten dark lips and restore a natural, healthy pink tint. Safe and effective solutions.",
-        image: "/images/Lip_Lightening_Treatment.webp"
+        description: "For dark lips. Works gently towards your own natural lip colour.",
+        image: "/images/opt/lip-lightening-treatment.webp"
     },
     {
         id: 3,
         title: "Lip Hydration Treatment",
-        description: "Deeply nourishing treatment using hyaluronic-based solutions to eliminate dryness and give lips a plump, smooth appearance.",
-        image: "/images/Lip_Hydration_Treatment.jpg"
+        description: "Deep moisture for dry, chapped lips, leaving them soft and smooth.",
+        image: "/images/opt/lip-hydration-treatment.webp"
+    },
+    {
+        id: 4,
+        title: "Lip Peeling Treatment",
+        description: "Gentle exfoliation that lifts away dry, flaky skin and leaves lips feeling softer.",
+        image: "/images/opt/lip-lightening-treatment.webp"
     }
+];
+
+const guide = {
+    title: "Why lips turn dark",
+    paragraphs: [
+        "Sun, smoking, dehydration, lip licking and some lipsticks can all darken lips over time. For many people a deeper lip colour is simply natural.",
+        "We ask about these first, because the result lasts longer when the cause is dealt with too.",
+    ],
+};
+
+const faqs = [
+    {
+        question: "Can dark lips become pink?",
+        answer: "Treatment can help lips look lighter and more even, but the result depends on your natural lip colour and the cause. We will tell you honestly what to expect.",
+    },
+    {
+        question: "How do I look after my lips after treatment?",
+        answer: "Use a lip balm with sun protection, drink enough water, and avoid smoking and picking at dry skin.",
+    },
+    {
+        question: "Is lip treatment painful?",
+        answer: "Lip hydration and lip peeling are gentle. For lip pigmentation and lightening, we explain how it will feel before you decide.",
+    },
 ];
 
 export default function LipCarePage() {
     return (
-        <main className="min-h-screen bg-cream">
-            <Navbar />
-
-            {/* Hero Section */}
-            <section className="relative h-[90vh] flex items-center justify-center overflow-hidden pt-28">
-                <div className="absolute inset-0 z-0">
-                    <Image
-                        src="/images/lip-care-banner.png"
-                        alt="Lip Care Background"
-                        fill
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/30 to-charcoal/60 backdrop-blur-[1px]"></div>
-                </div>
-
-                <div className="container mx-auto px-6 relative z-10 text-center text-white">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <span className="block text-gold-gradient text-xs md:text-sm font-bold tracking-[0.2em] uppercase mb-4 drop-shadow-md">
-                            Expert Aesthetic Care
-                        </span>
-                        <h1 className="text-4xl md:text-7xl font-serif italic font-medium mb-6 leading-tight drop-shadow-lg">
-                            Advanced Lip Care <br /> Treatments
-                        </h1>
-                        <p className="text-lg md:text-2xl font-light text-white/95 max-w-2xl mx-auto font-serif italic drop-shadow-md leading-relaxed">
-                            Restore natural color and moisture to your lips with our specialized aesthetic solutions.
-                        </p>
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* Treatment Grid */}
-            <section className="py-24 px-6 relative">
-                <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-charcoal/5 to-transparent -z-10"></div>
-                <div className="container mx-auto flex flex-col lg:flex-row gap-12">
-                    <div className="w-full lg:w-3/4">
-                        <div className="grid md:grid-cols-2 gap-8 justify-center">
-                            {treatments.map((item, index) => (
-                                <motion.div
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: index * 0.1 }}
-                                    className="bg-white rounded-xl overflow-hidden border border-gold-primary/20 hover:border-gold-primary hover:shadow-2xl hover:shadow-gold-light/20 transition-all duration-500 group flex flex-col h-full"
-                                >
-                                    <div className="relative h-64 overflow-hidden">
-                                        <Image
-                                            src={item.image}
-                                            alt={item.title}
-                                            fill
-                                            className="object-cover group-hover:scale-110 transition-transform duration-700"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                    </div>
-                                    <div className="p-8 flex flex-col flex-grow">
-                                        <h3 className="text-2xl font-serif text-charcoal mb-4 group-hover:text-gold-dark transition-colors">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-gray-600 font-light leading-relaxed mb-6 flex-grow font-sans">
-                                            {item.description}
-                                        </p>
-                                        <Link href="#appointment" className="inline-flex items-center gap-2 text-gold-dark font-bold uppercase tracking-widest text-sm group-hover:gap-3 transition-all">
-                                            Book Consultation <span>→</span>
-                                        </Link>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                    <div className="w-full lg:w-1/4">
-                        <ServiceSidebar currentPath="/lip-care" />
-                    </div>
-                </div>
-            </section>
-
-            {/* Appointment Form Section */}
-            <section id="appointment" className="py-24 bg-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-1/3 h-full bg-gold-light/5 rounded-l-full blur-3xl"></div>
-
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="max-w-2xl mx-auto">
-                        <AppointmentForm />
-                    </div>
-                </div>
-            </section>
-
-            <FloatingContact />
-            <Footer />
-        </main>
+        <ServicePage
+            path="/lip-care"
+            title={<>Lip Treatment <br />in Madurai</>}
+            intro="Care for dark lips, uneven colour and dryness at our clinic in Anna Nagar."
+            banner="/images/opt/lip-care-banner.webp"
+            treatments={treatments}
+            guide={guide}
+            faqs={faqs}
+        />
     );
 }
