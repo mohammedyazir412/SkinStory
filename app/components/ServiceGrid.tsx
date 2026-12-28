@@ -86,8 +86,10 @@ export default function ServiceGrid() {
                 </div>
 
                 <Reveal className="mt-6 lg:mt-8">
-                    <Link href="/academy" className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-6 overflow-hidden rounded-2xl bg-charcoal px-7 py-9 sm:px-10 lg:px-12">
-                        <Image src="/images/opt/clinic-interior.webp" alt="" fill className="object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000" />
+                    <Link href="/k2-academy" className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-6 overflow-hidden rounded-2xl bg-[#1a1816] px-7 py-9 sm:px-10 lg:px-12">
+                        <span className="absolute inset-3 opacity-20 pointer-events-none">
+                            <Image src="/images/k2-academy-watermark.webp" alt="" fill className="object-contain sm:object-[70%_center] group-hover:scale-105 transition-transform duration-1000" />
+                        </span>
                         <div className="relative">
                             <h3 className="text-3xl text-white"><span className="font-brand">K² Academy</span></h3>
                             <span className="mt-3 block max-w-xl text-gray-200 text-lg leading-relaxed">Cosmetology and beautician courses in Madurai, for the next generation of skin and beauty experts.</span>

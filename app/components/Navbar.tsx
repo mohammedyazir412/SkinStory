@@ -10,7 +10,7 @@ import { serviceLinks, site } from '../lib/site';
 const links = [
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
-    { label: 'Academy', href: '/academy' },
+    { label: 'K² Academy', href: '/k2-academy' },
     { label: 'Contact Us', href: '/contact' },
 ];
 

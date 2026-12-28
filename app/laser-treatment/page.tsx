@@ -112,7 +112,7 @@ export default function LaserCarePage() {
                             Fascinated by these advanced techniques? Join <strong>K² Academy</strong> and train with industry experts to become a certified aesthetic professional.
                         </p>
                     </div>
-                    <Link href="/academy" className="shrink-0 text-center px-8 py-4 rounded-full border border-gold-primary text-gold-light font-semibold hover:bg-gold-primary hover:text-charcoal transition-colors">
+                    <Link href="/k2-academy" className="shrink-0 text-center px-8 py-4 rounded-full border border-gold-primary text-gold-light font-semibold hover:bg-gold-primary hover:text-charcoal transition-colors">
                         Visit Academy
                     </Link>
                 </Reveal>

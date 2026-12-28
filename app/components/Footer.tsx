@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PhoneNumbers from './PhoneNumbers';
 import Reveal from './Reveal';
 import SocialLinks from './SocialLinks';
 import { serviceLinks, site } from '../lib/site';
@@ -8,7 +9,7 @@ const clinicLinks = [
     { title: 'Home', path: '/' },
     { title: 'About', path: '/about' },
     { title: 'Services', path: '/services' },
-    { title: 'K² Academy', path: '/academy' },
+    { title: 'K² Academy', path: '/k2-academy' },
     { title: 'Contact Us', path: '/contact' },
 ];
 
@@ -61,7 +62,7 @@ export default function Footer() {
                             <a href={site.mapHref} target="_blank" rel="noopener noreferrer" className="inline-block leading-relaxed text-[#EDE6DA] hover:text-gold-light transition-colors">
                                 80 Feet Road Anna Nagar,<br />Madurai, Tamil Nadu 625020
                             </a>
-                            <a href={site.phoneHref} className="mt-3 block w-fit text-2xl font-medium text-white hover:text-gold-light transition-colors">{site.phoneLabel}</a>
+                            <div className="mt-3"><PhoneNumbers className="hover:text-gold-light" mainClassName="text-2xl text-white" /></div>
                             <a href={`mailto:${site.email}`} className="mt-1 block w-fit py-1 break-all text-[#EDE6DA] hover:text-gold-light transition-colors">{site.email}</a>
                         </div>
                         <div>

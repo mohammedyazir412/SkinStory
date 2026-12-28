@@ -1,6 +1,9 @@
 export const site = {
     phoneLabel: '+91 74186 23366',
     phoneHref: 'tel:+917418623366',
+    otherPhones: [
+        { label: '+91 82484 12393', href: 'tel:+918248412393' },
+    ],
     whatsappHref: 'https://wa.me/917418623366',
     email: 'skinstoryaesthetics@gmail.com',
     mapHref: 'https://maps.google.com/?q=80+Feet+Road+Anna+Nagar+Madurai',

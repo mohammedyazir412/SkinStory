@@ -6,6 +6,7 @@ import Faq from '../components/Faq';
 import FloatingContact from '../components/FloatingContact';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
+import PhoneNumbers from '../components/PhoneNumbers';
 import Reveal from '../components/Reveal';
 import SocialLinks from '../components/SocialLinks';
 import WhyUs from '../components/WhyUs';
@@ -20,7 +21,7 @@ export const metadata = pageMeta(
 
 const details: { title: string; text: ReactNode; Icon: typeof Phone; action?: { label: string; href: string } }[] = [
     { title: 'Visit Us', text: <>80 Feet Road Anna Nagar,<br />Madurai, Tamil Nadu 625020</>, Icon: MapPin, action: { label: 'Get directions', href: site.mapHref } },
-    { title: 'Call Us', text: site.phoneLabel, Icon: Phone, action: { label: 'Call now', href: site.phoneHref } },
+    { title: 'Call Us', text: <PhoneNumbers className="hover:text-gold-dark" mainClassName="text-lg text-charcoal" />, Icon: Phone },
     { title: 'Email Us', text: site.email, Icon: Mail, action: { label: 'Send email', href: `mailto:${site.email}` } },
     { title: 'Working Hours', text: <>Mon - Sat: 10 AM - 7 PM<br />Sunday: By Appointment</>, Icon: Clock },
 ];
@@ -80,7 +81,7 @@ export default function ContactPage() {
                                     </span>
                                     <div className="min-w-0">
                                         <h3 className="text-xl text-charcoal">{title}</h3>
-                                        <p className="mt-1 text-gray-600 leading-relaxed break-words">{text}</p>
+                                        <div className="mt-1 text-gray-600 leading-relaxed break-words">{text}</div>
                                         {action && (
                                             <a href={action.href} {...external(action.href)} className="group mt-1 inline-flex items-center gap-2 py-1.5 font-semibold text-gold-dark hover:text-charcoal transition-colors">
                                                 {action.label}

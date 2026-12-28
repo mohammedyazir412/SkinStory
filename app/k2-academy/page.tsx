@@ -10,7 +10,7 @@ import { pageMeta } from '../lib/seo';
 import { AcademyIcon } from '../components/icons/AcademyIcon';
 
 export const metadata = pageMeta(
-    "/academy/",
+    "/k2-academy/",
     "Beautician & Cosmetology Course in Madurai | K² Academy",
     "Learn skin, hair, laser, peeling and nail care at K² Academy, Madurai. Powered by Skin Story Aesthetic Clinic and Surabi Beauty Cosmetics.",
 );
@@ -129,8 +129,11 @@ export default function AcademyPage() {
             </section>
 
             {/* Thirukkural */}
-            <section className="bg-[#1a1816] py-16 lg:py-20">
-                <Reveal from="scale">
+            <section className="relative overflow-hidden bg-[#1a1816] py-20 lg:py-28">
+                <div className="absolute inset-4 lg:inset-6 opacity-15 pointer-events-none">
+                    <Image src="/images/k2-academy-watermark.webp" alt="" fill className="object-contain" />
+                </div>
+                <Reveal from="scale" className="relative">
                 <figure className="container mx-auto px-5 sm:px-6 max-w-3xl text-center">
                     <blockquote lang="ta" className={`${tamil.className} text-lg sm:text-2xl md:text-4xl font-medium text-gold-light leading-relaxed md:leading-relaxed`}>
                         கற்க கசடறக் கற்பவை கற்றபின்

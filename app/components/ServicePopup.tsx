@@ -57,7 +57,7 @@ const services = [
         id: 'academy',
         title: 'K² Academy',
         icon: AcademyIcon,
-        href: '/academy',
+        href: '/k2-academy',
         description: 'Learn from Experts'
     }
 ];

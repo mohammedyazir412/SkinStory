@@ -25,7 +25,7 @@ export const clinicSchema = {
     url: `${baseUrl}/`,
     image: `${baseUrl}/images/share.jpg`,
     logo: `${baseUrl}/logo.jpg`,
-    telephone: site.phoneHref.replace('tel:', ''),
+    telephone: [site.phoneHref, ...site.otherPhones.map(({ href }) => href)].map((href) => href.replace('tel:', '')),
     email: site.email,
     address: {
         '@type': 'PostalAddress',
