@@ -183,3 +183,143 @@
     scroll-behavior: auto;
   }
 }
+
+/* Page loader (PageLoader.tsx) and the 404 page's ring */
+.page-loader {
+  display: none;
+}
+
+.loader-ring,
+.spin-ring {
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(212 175 55 / 0.12), #D4AF37 45%, #FCF6BA 65%, #B8860B 90%, rgb(212 175 55 / 0.12));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+@keyframes spin-round {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes loader-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #FCF6BA99, transparent 45%), var(--color-cream);
+    border-bottom: 4px solid #D4AF37;
+    pointer-events: none;
+    animation: loader-lift 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.75s both;
+  }
+
+  .loader-ring {
+    animation: spin-round 0.9s linear infinite;
+  }
+
+  .loader-logo {
+    animation: loader-pulse 0.9s ease-in-out infinite;
+  }
+
+  .spin-ring {
+    animation: spin-round 5s linear infinite;
+  }
+
+  .twinkle {
+    animation: twinkle 2.6s ease-in-out infinite both;
+  }
+}
+
+@media print {
+  .page-loader {
+    display: none;
+  }
+}
+
+/* Toast.tsx and WhatsAppStep.tsx */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.7;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes draw-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.ripple {
+  opacity: 0;
+}
+
+.draw-tick {
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast-in {
+    animation: toast-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .step-in {
+    animation: step-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .ripple {
+    animation: ripple 2.4s ease-out infinite;
+  }
+
+  .draw-tick {
+    animation: draw-tick 0.5s ease-out 0.25s both;
+  }
+}

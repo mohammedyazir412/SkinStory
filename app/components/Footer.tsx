@@ -10,6 +10,7 @@ const clinicLinks = [
     { title: 'About', path: '/about' },
     { title: 'Services', path: '/services' },
     { title: 'K² Academy', path: '/k2-academy' },
+    { title: 'Blog', path: '/blog' },
     { title: 'Contact Us', path: '/contact' },
 ];
 

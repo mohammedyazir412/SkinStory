@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Jost, Cinzel_Decorative } from "next/font/google"; // Changed fonts
 import JsonLd from "./components/JsonLd";
+import PageLoader from "./components/PageLoader";
 import { baseUrl, clinicSchema } from "./lib/seo";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({
         className={`${playfair.variable} ${jost.variable} ${cinzel.variable} antialiased bg-[#FFFDF5] text-[#2D2926]`}
       >
         <JsonLd data={clinicSchema} />
+        <PageLoader />
         {children}
       </body>
     </html>

@@ -11,6 +11,7 @@ const links = [
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
     { label: 'K² Academy', href: '/k2-academy' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -55,9 +56,9 @@ export default function Navbar({ overDark = false }: { overDark?: boolean }) {
                 </Link>
 
                 {/* Desktop menu */}
-                <div className="hidden lg:flex items-center gap-9">
+                <div className="hidden lg:flex items-center gap-7 xl:gap-9">
                     {links.map(({ label, href }) => {
-                        const active = currentPath === href || (href === '/services' && onServicePage);
+                        const active = currentPath === href || (href === '/services' && onServicePage) || (href === '/blog' && currentPath.startsWith('/blog/'));
                         return (
                             <Link
                                 key={href}

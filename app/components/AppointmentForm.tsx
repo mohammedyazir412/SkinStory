@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { User, Phone, Sparkles, ChevronRight, Calendar, Clock, AlertCircle, Loader2, CheckCircle } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import { User, Phone, Sparkles, ChevronRight, Calendar, Clock, AlertCircle } from 'lucide-react';
+import Toast, { type ToastMessage } from './Toast';
+import WhatsAppStep from './WhatsAppStep';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AppointmentForm() {
@@ -22,8 +24,9 @@ export default function AppointmentForm() {
     });
 
     const [errors, setErrors] = useState<{ name?: string; phone?: string; treatments?: string }>({});
-    const [isLoading, setIsLoading] = useState(false);
-    const [showSuccess, setShowSuccess] = useState(false);
+    const [whatsappUrl, setWhatsappUrl] = useState('');
+    const [toast, setToast] = useState<ToastMessage | null>(null);
+    const closeToast = useCallback(() => setToast(null), []);
 
     const services = [
         'Skin Care', 'Hair Care', 'Body Treatment',
@@ -61,37 +64,20 @@ export default function AppointmentForm() {
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (validate()) {
-            setIsLoading(true);
-
-            // Simulate processing delay (2 seconds)
-            await new Promise(resolve => setTimeout(resolve, 2000));
-
-            setIsLoading(false);
-            setShowSuccess(true);
-
-            // Construct WhatsApp Message
-            const message = `New Appointment Request! \n\nName: ${formData.name}\nPhone: ${formData.phone}\nService: ${formData.service}\nTreatments: ${formData.treatments.join(', ')}\nDate: ${formData.date}\nTime: ${formData.time}\n\nPlease confirm this appointment.`;
-            const whatsappUrl = `https://wa.me/917418623366?text=${encodeURIComponent(message)}`;
-
-            // Wait 2 seconds to show success message, then redirect and reset
-            setTimeout(() => {
-                window.open(whatsappUrl, '_blank');
-
-                setFormData({
-                    name: '',
-                    phone: '',
-                    service: '',
-                    treatments: [],
-                    date: '',
-                    time: ''
-                });
-                setErrors({});
-                setShowSuccess(false);
-            }, 2000);
+        if (!validate()) {
+            setToast({ type: 'error', title: 'Please check the form', text: 'Fill in the fields marked in red.' });
+            return;
         }
+
+        const message = `New Appointment Request! \n\nName: ${formData.name}\nPhone: ${formData.phone}\nService: ${formData.service}\nTreatments: ${formData.treatments.join(', ')}\nDate: ${formData.date}\nTime: ${formData.time}\n\nPlease confirm this appointment.`;
+        const url = `https://wa.me/917418623366?text=${encodeURIComponent(message)}`;
+        setWhatsappUrl(url);
+        setToast({ type: 'success', title: 'Your request is ready', text: 'Press Send in WhatsApp to finish.' });
+
+        // Browsers block new tabs that open long after the click, so keep this short. The "Open WhatsApp" button is there if it is blocked.
+        setTimeout(() => window.open(url, '_blank', 'noopener'), 700);
     };
 
     const toggleTreatment = (treatment: string) => {
@@ -111,57 +97,14 @@ export default function AppointmentForm() {
             {/* Decorative Glow */}
             <div className="absolute -top-20 -right-20 w-40 h-40 bg-gold-primary/20 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Success Overlay */}
-            <AnimatePresence>
-                {showSuccess && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.9 }}
-                        className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/95 backdrop-blur-sm rounded-3xl p-6 text-center"
-                    >
-                        <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", duration: 0.6 }}
-                            className="w-20 h-20 bg-gold-primary/10 rounded-full flex items-center justify-center mb-6"
-                        >
-                            <CheckCircle className="text-gold-primary w-10 h-10" />
-                        </motion.div>
-                        <h4 className="text-2xl font-bold text-charcoal mb-2">Booking Successful!</h4>
-                        <p className="text-gray-500 text-sm mb-6">Redirecting to WhatsApp to finalize details...</p>
-                        <div className="h-1 w-32 bg-gray-100 rounded-full overflow-hidden">
-                            <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: "100%" }}
-                                transition={{ duration: 2 }}
-                                className="h-full bg-gold-primary"
-                            />
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Loading Overlay */}
-            <AnimatePresence>
-                {isLoading && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-3xl"
-                    >
-                        <Loader2 className="w-12 h-12 text-gold-primary animate-spin mb-4" />
-                        <p className="text-charcoal font-medium animate-pulse">Processing your request...</p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {whatsappUrl && <WhatsAppStep title="One last step" text="Press Send in WhatsApp and we will confirm your date and time." href={whatsappUrl} onBack={() => setWhatsappUrl('')} />}
+            <Toast message={toast} onClose={closeToast} />
 
             <div className="text-center mb-8 relative z-10">
                 <h3 className="text-3xl text-charcoal">Start your journey</h3>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10 transition-opacity duration-300" style={{ opacity: isLoading || showSuccess ? 0.2 : 1 }}>
+            <form noValidate onSubmit={handleSubmit} inert={whatsappUrl !== ''} className="space-y-6 relative z-10">
                 {/* Name Input */}
                 <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
@@ -334,11 +277,10 @@ export default function AppointmentForm() {
                     {errors.treatments && <p className="text-red-500 text-xs text-center">{errors.treatments}</p>}
                     <button
                         type="submit"
-                        disabled={isLoading || showSuccess}
-                        className="w-full bg-gold-gradient text-charcoal font-bold py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all text-base flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-gold-gradient text-charcoal font-bold py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(212,175,55,0.6)] hover:shadow-[0_15px_35px_-10px_rgba(212,175,55,0.7)] hover:scale-[1.02] transition-all text-base flex items-center justify-center gap-2 group cursor-pointer"
                     >
-                        <span>{isLoading ? 'Processing...' : 'Confirm Booking'}</span>
-                        {!isLoading && !showSuccess && <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />}
+                        <span>Book on WhatsApp</span>
+                        <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </button>
                 </div>
             </form>

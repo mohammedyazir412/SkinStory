@@ -7,7 +7,6 @@ import FloatingContact from '../components/FloatingContact';
 import Reveal from '../components/Reveal';
 import { tamil } from '../lib/fonts';
 import { pageMeta } from '../lib/seo';
-import { AcademyIcon } from '../components/icons/AcademyIcon';
 
 export const metadata = pageMeta(
     "/k2-academy/",
@@ -83,7 +82,7 @@ export default function AcademyPage() {
             <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
                 <div className="absolute -top-20 right-0 w-96 h-96 bg-gold-primary/10 rounded-full blur-[100px]" />
 
-                <div className="container mx-auto px-5 sm:px-6 relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div className="container mx-auto px-5 sm:px-6 relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-center">
                     <div className="hero-in">
                         <p className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white border border-gold-primary/30 text-charcoal text-sm font-medium shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-gold-primary" />
@@ -110,19 +109,17 @@ export default function AcademyPage() {
                         </div>
                     </div>
 
-                    <div className="relative w-full max-w-md mx-auto lg:mr-0 aspect-[4/5]">
-                        <div className="relative h-full w-full rounded-t-[10rem] rounded-b-[2.5rem] overflow-hidden border-8 border-white shadow-2xl">
+                    <div className="relative w-full max-w-2xl mx-auto lg:-translate-y-20">
+                        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] border border-gold-primary/50" />
+                        <div className="relative aspect-[2/1] rounded-[2.5rem] overflow-hidden border-4 sm:border-8 border-white shadow-2xl">
                             <Image
-                                src="/images/clinic-reception.webp"
-                                alt="Reception at Skin Story Aesthetic Clinic in Madurai"
+                                src="/images/k2-academy-hero.webp"
+                                alt="K² Academy logo"
                                 fill
                                 preload
                                 fetchPriority="high"
-                                className="object-cover slow-zoom"
+                                className="object-cover"
                             />
-                        </div>
-                        <div className="float absolute -bottom-6 -left-2 sm:-left-6 w-24 h-24 rounded-full bg-white shadow-xl border border-gold-primary/30 flex items-center justify-center">
-                            <AcademyIcon size={48} className="text-gold-dark" />
                         </div>
                     </div>
                 </div>
