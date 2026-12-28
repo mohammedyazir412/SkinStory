@@ -60,7 +60,7 @@ jobs:
 
       - name: Check the build before uploading
         run: |
-          for page in index.html services/index.html about/index.html k2-academy/index.html contact/index.html sitemap.xml; do
+          for page in index.html services/index.html about/index.html k2-academy/index.html blog/index.html contact/index.html 404.html sitemap.xml; do
             test -s "out/$page" || { echo "::error::out/$page is missing"; exit 1; }
           done
           echo "${{ github.sha }}" > out/version.txt
@@ -77,7 +77,7 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
           dry-run: ${{ env.DRY_RUN }}
           timeout: 120000
-          # .htaccess is left out so the server's own copy is never overwritten
+          # .htaccess is left out so the server's own copy is never overwritten. The last step adds our settings to it.
           exclude: |
             **/.git*
             **/.git*/**
@@ -97,3 +97,11 @@ jobs:
           done
           echo "::error::The files were uploaded, but the live site did not change. The FTP account probably opens in a different folder: set the FTP_SERVER_DIR secret."
           exit 1
+
+      - name: Add the security settings to the server's .htaccess
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: bash .github/scripts/htaccess.sh
