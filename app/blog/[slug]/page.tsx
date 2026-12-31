@@ -9,9 +9,11 @@ import FloatingContact from '../../components/FloatingContact';
 import Footer from '../../components/Footer';
 import InstagramMap from '../../components/InstagramMap';
 import JsonLd from '../../components/JsonLd';
+import LinkedText from '../../components/LinkedText';
 import Navbar from '../../components/Navbar';
 import Reveal from '../../components/Reveal';
 import { formatDate, posts, readingTime } from '../../lib/blog';
+import { imageAlt } from '../../lib/imageAlt';
 import { baseUrl, pageMeta } from '../../lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
     const { slug } = await params;
     const post = posts.find((item) => item.slug === slug);
-    return post ? pageMeta(`/blog/${slug}/`, post.metaTitle, post.description) : {};
+    return post ? pageMeta(`/blog/${slug}/`, post.metaTitle, post.description, post.image.split('/').pop()?.replace('.webp', '')) : {};
 }
 
 const sectionId = (index: number) => `part-${index + 1}`;
@@ -49,8 +51,11 @@ export default async function BlogPostPage({ params }: Props) {
                     description: post.description,
                     image: `${baseUrl}${post.image}`,
                     datePublished: post.date,
+                    dateModified: post.updated ?? post.date,
                     mainEntityOfPage: `${baseUrl}/blog/${slug}/`,
-                    author: { '@id': `${baseUrl}/#clinic` },
+                    author: post.author
+                        ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.role, url: `${baseUrl}/about/` }
+                        : { '@type': 'Organization', '@id': `${baseUrl}/#clinic`, name: 'Skin Story Aesthetic Clinic', url: `${baseUrl}/` },
                     publisher: { '@id': `${baseUrl}/#clinic` },
                 }}
             />
@@ -66,13 +71,14 @@ export default async function BlogPostPage({ params }: Props) {
                         </Link>
                         <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.15]">{post.title}</h1>
                         <p className="mt-6 text-gray-600">
-                            {post.category}, {readingTime(post)} min read. <time dateTime={post.date}>{formatDate(post.date)}</time>
+                            {post.category}, {readingTime(post)} min read. Updated <time dateTime={post.updated ?? post.date}>{formatDate(post.updated ?? post.date)}</time>
                         </p>
+                        <p className="mt-1 text-gray-600">By {post.author ? `${post.author.name}, ${post.author.role}` : 'Skin Story Aesthetic Clinic'}</p>
                     </div>
                     <div className="relative w-full max-w-xl mx-auto aspect-[3/2] lg:aspect-[5/4]">
                         <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl lg:rounded-l-[12rem] border border-gold-primary/50" />
                         <div className="relative h-full w-full overflow-hidden rounded-3xl lg:rounded-l-[12rem] border-8 border-white shadow-2xl">
-                            <Image src={post.image} alt="" fill preload fetchPriority="high" className="object-cover slow-zoom" />
+                            <Image src={post.image} alt={imageAlt(post.image)} fill preload fetchPriority="high" className="object-cover slow-zoom" />
                         </div>
                     </div>
                 </div>
@@ -102,13 +108,13 @@ export default async function BlogPostPage({ params }: Props) {
                         {post.sections.map(({ heading, paragraphs = [], points = [] }, index) => (
                             <section key={heading} id={sectionId(index)} className="mt-12">
                                 <h2 className="text-3xl lg:text-4xl text-charcoal leading-tight">{heading}</h2>
-                                {paragraphs.map((text) => <p key={text} className="mt-4">{text}</p>)}
+                                {paragraphs.map((text) => <p key={text} className="mt-4"><LinkedText text={text} /></p>)}
                                 {points.length > 0 && (
                                     <ul className="mt-5 space-y-3">
                                         {points.map((text) => (
                                             <li key={text} className="flex items-baseline gap-4">
                                                 <span className="w-2 h-2 shrink-0 -translate-y-0.5 rounded-full bg-gold-primary" />
-                                                {text}
+                                                <span><LinkedText text={text} /></span>
                                             </li>
                                         ))}
                                     </ul>

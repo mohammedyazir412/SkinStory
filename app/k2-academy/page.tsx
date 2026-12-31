@@ -3,10 +3,13 @@ import { MessageCircle, Phone } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Faq from '../components/Faq';
+import JsonLd from '../components/JsonLd';
 import FloatingContact from '../components/FloatingContact';
 import Reveal from '../components/Reveal';
 import { tamil } from '../lib/fonts';
-import { pageMeta } from '../lib/seo';
+import { imageAlt } from '../lib/imageAlt';
+import { baseUrl, pageMeta } from '../lib/seo';
+import { site } from '../lib/site';
 
 export const metadata = pageMeta(
     "/k2-academy/",
@@ -77,6 +80,18 @@ export default function AcademyPage() {
     return (
         <main className="min-h-screen bg-cream selection:bg-gold-primary/30">
             <Navbar />
+            <JsonLd
+                data={{
+                    '@context': 'https://schema.org',
+                    '@type': 'EducationalOrganization',
+                    '@id': `${baseUrl}/k2-academy/#academy`,
+                    name: 'K² Academy',
+                    url: `${baseUrl}/k2-academy/`,
+                    description: 'Beautician and cosmetology courses in Madurai, taught inside a working clinic.',
+                    telephone: site.phoneHref.replace('tel:', ''),
+                    address: { '@type': 'PostalAddress', addressLocality: 'Madurai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+                }}
+            />
 
             {/* Header */}
             <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
@@ -84,11 +99,11 @@ export default function AcademyPage() {
 
                 <div className="container mx-auto px-5 sm:px-6 relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-center">
                     <div className="hero-in">
-                        <p className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white border border-gold-primary/30 text-charcoal text-sm font-medium shadow-sm">
+                        <h1 className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white border border-gold-primary/30 font-sans! text-charcoal text-sm font-medium shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-gold-primary" />
-                            Cosmetology &amp; Aesthetics
-                        </p>
-                        <h1 className="text-[clamp(2.25rem,11vw,3.75rem)] lg:text-[clamp(3rem,5vw,4.5rem)] whitespace-nowrap text-charcoal leading-tight mb-3"><span className="font-brand tracking-wide">K² Academy</span></h1>
+                            Beautician &amp; Cosmetology Courses in Madurai
+                        </h1>
+                        <p className="font-serif text-[clamp(2.25rem,11vw,3.75rem)] lg:text-[clamp(3rem,5vw,4.5rem)] whitespace-nowrap text-charcoal leading-tight mb-3"><span className="font-brand tracking-wide">K² Academy</span></p>
                         <p lang="ta" className={`${tamil.className} text-4xl lg:text-5xl text-gold-dark font-semibold leading-relaxed mb-6`}>
                             கற்க கசடற
                         </p>
@@ -159,7 +174,7 @@ export default function AcademyPage() {
                             <li key={title}><Reveal delay={(index % 3) * 0.12} className="h-full">
                                 <div className="group h-full overflow-hidden rounded-2xl bg-white border border-gold-primary/25 shadow-sm hover:shadow-xl hover:shadow-gold-primary/15 transition-shadow duration-300">
                                 <div className="relative h-52 overflow-hidden">
-                                    <Image src={image} alt="" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <Image src={image} alt={imageAlt(image)} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                                 </div>
                                 <div className="p-6">
                                     <h3 className="text-2xl text-charcoal font-semibold">{title}</h3>

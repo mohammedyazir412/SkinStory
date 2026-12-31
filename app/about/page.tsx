@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import ArchPhoto from '../components/ArchPhoto';
 import CTA from '../components/CTA';
 import InstagramMap from '../components/InstagramMap';
 import Faq from '../components/Faq';
@@ -44,10 +44,11 @@ export default function AboutPage() {
                 <div className="absolute -top-32 -right-32 w-[36rem] h-[36rem] bg-gold-light/40 rounded-full blur-3xl" />
                 <div className="container mx-auto px-5 sm:px-6 relative z-10 grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-20 items-center">
                     <div className="hero-in">
-                        <h1 className="text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[1.12]">
-                            Your Story of
-                            <span className="block text-gold-gradient-deep italic pb-2">Beauty, Retold</span>
+                        <h1 className="text-5xl md:text-6xl lg:text-6xl text-charcoal leading-[1.12]">
+                            About Skin Story{' '}
+                            <span className="block text-gold-gradient-deep italic pb-2">Aesthetic Clinic, Madurai</span>
                         </h1>
+                        <p className="mt-4 font-serif italic text-2xl text-gold-dark">Your story of beauty, retold</p>
                         <p className="mt-6 text-gray-600 text-lg lg:text-xl leading-relaxed max-w-xl">
                             <span className="font-semibold text-charcoal">Skin Story Aesthetic Clinic</span> is a skin, hair and laser clinic on 80 Feet Road, Anna Nagar, Madurai. We listen to your concern first, then plan care that suits your skin and your routine.
                         </p>
@@ -61,12 +62,7 @@ export default function AboutPage() {
                         </div>
                     </div>
 
-                    <div className="relative w-full max-w-md mx-auto lg:mr-0 aspect-[4/5]">
-                        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[10rem] rounded-b-[2.5rem] border border-gold-primary/50" />
-                        <div className="relative h-full w-full rounded-t-[10rem] rounded-b-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
-                            <Image src="/images/clinic-reception.webp" alt="Reception at Skin Story Aesthetic Clinic in Madurai" fill preload fetchPriority="high" className="object-cover slow-zoom" />
-                        </div>
-                    </div>
+                    <ArchPhoto priority src="/images/clinic-reception.webp" alt="Reception at Skin Story Aesthetic Clinic in Madurai" className="lg:mr-0 aspect-[4/5]" />
                 </div>
             </section>
 
@@ -81,9 +77,7 @@ export default function AboutPage() {
             <section className="py-20 lg:py-28 overflow-hidden">
                 <div className="container mx-auto px-5 sm:px-6 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-center">
                     <Reveal from="left">
-                        <div className="relative w-full max-w-md mx-auto aspect-[3/4] rounded-3xl overflow-hidden shadow-xl border-8 border-white">
-                            <Image src="/images/clinic-consultation-room.webp" alt="Consultation room at Skin Story Aesthetic Clinic" fill className="object-cover hover:scale-105 transition-transform duration-1000" />
-                        </div>
+                        <ArchPhoto src="/images/clinic-consultation-room.webp" alt="Consultation room at Skin Story Aesthetic Clinic" className="aspect-[3/4]" />
                     </Reveal>
                     <Reveal delay={0.1}>
                         <h2 className="text-4xl lg:text-5xl text-charcoal leading-tight">Where Your Beauty Journey Begins</h2>

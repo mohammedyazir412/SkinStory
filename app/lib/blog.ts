@@ -2,6 +2,7 @@ import type { FaqItem } from '../components/Faq';
 
 export interface BlogSection {
     heading: string;
+    /** Write a link as [words](/page) */
     paragraphs?: string[];
     points?: string[];
 }
@@ -17,6 +18,10 @@ export interface BlogPost {
     image: string;
     /** Year-month-day */
     date: string;
+    /** Year-month-day of the last real change to the text */
+    updated?: string;
+    /** The person who wrote or checked the article. Without it, the clinic is shown as the author. */
+    author?: { name: string; role: string };
     /** The short answer, shown first */
     summary: string;
     sections: BlogSection[];
@@ -34,6 +39,7 @@ export const posts: BlogPost[] = [
         category: 'Skin Care',
         image: '/images/opt/detan-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'A tan fades by itself over several weeks if you stop adding to it. Daily sunscreen and gentle care do most of the work. A detan treatment can help lift dull, tanned surface skin sooner.',
         sections: [
             {
@@ -63,9 +69,28 @@ export const posts: BlogPost[] = [
                 ],
             },
             {
+                heading: 'How to use sunscreen properly',
+                paragraphs: [
+                    'Most people use too little, and that is why a tan keeps coming back. For the face and neck, squeeze out two finger-lengths of sunscreen. Put it on about 15 minutes before you go out.',
+                ],
+                points: [
+                    'Choose broad-spectrum, which covers both UVA and UVB.',
+                    'A gel or fluid suits oily skin. A cream suits dry skin.',
+                    'Do not forget the ears, the back of the neck and the tops of the feet.',
+                    'Use it on two-wheeler rides too. A helmet does not protect your neck and hands.',
+                ],
+            },
+            {
+                heading: 'Tan or pigmentation?',
+                paragraphs: [
+                    'A tan is usually even and stops where your sleeves or sandals begin. Pigmentation looks more like patches or spots, often on the cheeks, forehead or upper lip, and it does not follow the line of your clothes.',
+                    'The difference matters because the care is different. Patches on both cheeks may be melasma, which needs a careful plan. You can read more on our [laser pigmentation page](/laser-treatment/pigmentation-madurai).',
+                ],
+            },
+            {
                 heading: 'When a treatment makes sense',
                 paragraphs: [
-                    'A detan treatment clears dead, tanned surface skin, so you look fresher sooner. We offer it for the face, along with an Anti Tan Manicure for hands and an Instant Detan Pedicure for feet.',
+                    'A detan treatment clears dead, tanned surface skin, so you look fresher sooner. We offer it as part of our [skin care treatments](/skin-care), along with an [Anti Tan Manicure and Instant Detan Pedicure](/body-care) for hands and feet.',
                     'The result lasts only if the sunscreen continues. If a dark patch does not fade after a couple of months, or appears on both cheeks, it may be pigmentation and not a tan. Get it checked before you treat it.',
                 ],
             },
@@ -84,6 +109,7 @@ export const posts: BlogPost[] = [
         category: 'Skin Care',
         image: '/images/opt/pimple-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'Treat the pimples first and the marks second. A short, gentle routine works better than many products, and most care needs six to eight weeks before you can judge it.',
         sections: [
             {
@@ -104,14 +130,36 @@ export const posts: BlogPost[] = [
                 ],
             },
             {
+                heading: 'Ingredients worth knowing',
+                paragraphs: [
+                    'You do not need a shelf full of products. These are the names you will see most often, and one or two are enough to begin with.',
+                ],
+                points: [
+                    'Salicylic acid helps to clear blocked pores and blackheads.',
+                    'Benzoyl peroxide acts on the bacteria linked to pimples. It can dry the skin and bleach towels, so start with a low strength.',
+                    'Niacinamide is gentle and can help with oil and redness.',
+                    'Adapalene and other retinoids help to keep pores clear, but do not use them in pregnancy. Ask a doctor before you start.',
+                ],
+            },
+            {
                 heading: 'Do not squeeze',
                 paragraphs: ['Squeezing pushes the inflammation deeper. It is one of the most common reasons a small pimple becomes a dark mark or a scar.'],
+            },
+            {
+                heading: 'Habits that keep pimples coming back',
+                points: [
+                    'Using a steroid cream, or a mix sold for fairness, on your face. It may calm pimples at first and then make them much worse.',
+                    'Changing products every week, before any of them has had time to work.',
+                    'Leaving a sweaty helmet strap, mask or dupatta against the skin for hours.',
+                    'Sleeping in make-up.',
+                    'Stopping your routine as soon as the skin clears.',
+                ],
             },
             {
                 heading: 'Marks and scars are different',
                 paragraphs: [
                     'A flat brown or red mark is colour left behind after a pimple. It usually fades with time and sunscreen, and a peel can help it along. A dent or raised area is a scar, and it needs a different plan.',
-                    'At our clinic, a Pimple Treatment or Salicylic Acid Peel is often considered for active pimples. For the marks, a Pigment Peel or laser may suit better. We check your skin before suggesting any of them.',
+                    'At our clinic, a [Pimple Treatment](/skin-care/pimple-treatment-madurai) or [Salicylic Acid Peel](/peeling) is often considered for active pimples. For the marks, a Pigment Peel or [laser](/laser-treatment) may suit better. We check your skin before suggesting any of them.',
                 ],
             },
             {
@@ -133,6 +181,7 @@ export const posts: BlogPost[] = [
         category: 'Hair Care',
         image: '/images/opt/hair-fall-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'Losing around 50 to 100 hairs a day is normal. If you are losing much more, or your parting is getting wider, find the cause before you buy another oil or shampoo.',
         sections: [
             {
@@ -150,6 +199,13 @@ export const posts: BlogPost[] = [
                 paragraphs: ['Hard water can leave hair rough and easy to break, so you see more hair in the comb. That is breakage, not loss from the root. A good conditioner and a final rinse with filtered water can help.'],
             },
             {
+                heading: 'A simple check at home',
+                paragraphs: [
+                    'Count is hard to judge, so look for changes instead. Take a photo of your parting in the same light once a month. If the line is getting wider, the hair is thinning.',
+                    'Then look at the fallen hair. A strand with a tiny white bulb at one end came out from the root. Short pieces without a bulb are breakage, and that points to dryness, heat or tight styles.',
+                ],
+            },
+            {
                 heading: 'Care that helps',
                 points: [
                     'Wash your scalp as often as it needs. Leaving sweat and flakes on it does not save hair.',
@@ -160,8 +216,15 @@ export const posts: BlogPost[] = [
                 ],
             },
             {
+                heading: 'How long before you see a change?',
+                paragraphs: [
+                    'Hair grows about one centimetre a month, and a hair that has fallen out rests for some weeks before a new one appears. Even when the cause is corrected, it usually takes three to six months to notice a difference.',
+                    'Hair fall after fever, childbirth or stress often settles by itself in that time. Be careful with anyone who promises new hair in a few days.',
+                ],
+            },
+            {
                 heading: 'What we do at the clinic',
-                paragraphs: ['We look at your scalp and ask about your health, diet and routine first. A Hair Fall Treatment supports the hair you have, and a Dandruff Treatment helps if flakes and itching are part of the problem. Results differ from person to person.'],
+                paragraphs: ['We look at your scalp and ask about your health, diet and routine first. A [Hair Fall Treatment](/hair-care/hair-fall-treatment-madurai) supports the hair you have, and a [Dandruff Treatment](/hair-care) helps if flakes and itching are part of the problem. Results differ from person to person.'],
             },
             {
                 heading: 'Signs that need a doctor',
@@ -182,11 +245,12 @@ export const posts: BlogPost[] = [
         category: 'Hair Care',
         image: '/images/opt/keratin-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'Choose keratin for less frizz while keeping your natural shape, smoothening for softer and straighter hair, and rebonding for a fully straight look.',
         sections: [
             {
                 heading: 'Keratin: less frizz, same shape',
-                paragraphs: ['Keratin coats the hair and makes it smoother and shinier. Your waves stay, but they are easier to manage. It wears off slowly over a few months as you wash.'],
+                paragraphs: ['[Keratin](/hair-care/keratin-treatment-madurai) coats the hair and makes it smoother and shinier. Your waves stay, but they are easier to manage. It wears off slowly over a few months as you wash.'],
             },
             {
                 heading: 'Smoothening: softer and straighter',
@@ -197,12 +261,29 @@ export const posts: BlogPost[] = [
                 paragraphs: ['Rebonding changes the inner structure of the hair to make it straight. The treated length stays straight, but new hair grows in with its natural texture, so you may need touch-ups. It is the strongest of the three and is not a good choice for weak or heavily bleached hair.'],
             },
             {
+                heading: 'Which one suits your hair?',
+                points: [
+                    'Wavy and frizzy, and you like your waves: keratin.',
+                    'Wavy, thick and slow to style: smoothening.',
+                    'Very curly, and you want it fully straight: rebonding.',
+                    'Coloured, but healthy: keratin is usually the gentler choice.',
+                    'Dry, weak or breaking: none of these yet. Start with repair.',
+                ],
+            },
+            {
+                heading: 'Time and upkeep',
+                paragraphs: [
+                    'Keep a few hours free for any of the three, and longer if your hair is thick or below the shoulder. The price usually depends on length and thickness too.',
+                    'Think about upkeep as well. Keratin fades evenly, so there is no clear line as it grows out. Rebonding leaves a visible change between the straight length and the new growth at the roots.',
+                ],
+            },
+            {
                 heading: 'Before you decide',
                 points: [
                     'Tell us about any colour, henna, bleach or straightening from the last year.',
                     'Ask which product will be used. Some smoothing products release formaldehyde when heated, which can irritate the eyes and throat.',
                     'If you are pregnant or breastfeeding, or have asthma or a sore scalp, it is better to wait or ask your doctor first.',
-                    'If your hair is breaking, repair it first. A hair spa may be a better start.',
+                    'If your hair is breaking, repair it first. A [hair spa](/hair-care) may be a better start.',
                 ],
             },
             {
@@ -229,11 +310,12 @@ export const posts: BlogPost[] = [
         category: 'Peels',
         image: '/images/opt/salicylic-acid-peel.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'A light peel takes only a short visit and may cause mild flaking for a few days. The care you take before and after matters as much as the peel.',
         sections: [
             {
                 heading: 'What a peel does',
-                paragraphs: ['A peel is a mild acid used for a set time. It loosens dead cells on the surface so that fresher skin can show. Peels are used for pimples, dull skin, rough texture and dark marks.'],
+                paragraphs: ['A peel is a mild acid used for a set time. It loosens dead cells on the surface so that fresher skin can show. [Peels](/peeling) are used for pimples, dull skin, rough texture and dark marks.'],
             },
             {
                 heading: 'Which peel suits which skin',
@@ -242,6 +324,16 @@ export const posts: BlogPost[] = [
                     'Mandelic acid: a milder choice, often used for sensitive or darker skin.',
                     'Glycolic acid: dullness, rough texture and the look of fine lines.',
                     'Pigment peel: dark spots and uneven patches.',
+                ],
+            },
+            {
+                heading: 'Who should not have a peel yet',
+                points: [
+                    'Anyone with sunburn, broken skin, cold sores or an infection on the area.',
+                    'Anyone taking isotretinoin, or who stopped it recently. Ask your doctor how long to wait.',
+                    'Anyone who forms keloid scars.',
+                    'Anyone who is pregnant or breastfeeding, unless their doctor agrees.',
+                    'Anyone who cannot avoid strong sun in the following week.',
                 ],
             },
             {
@@ -256,6 +348,18 @@ export const posts: BlogPost[] = [
             {
                 heading: 'During the peel',
                 paragraphs: ['We clean your skin, apply the peel and watch the time closely. Light tingling or warmth is common. If it burns, say so at once. Some peels are then neutralised, and we finish with something calming and sunscreen.'],
+            },
+            {
+                heading: 'A day-by-day idea of healing',
+                paragraphs: [
+                    'This is typical for a light peel. A stronger peel takes longer.',
+                ],
+                points: [
+                    'Day 1: slight redness or a tight feeling.',
+                    'Days 2 to 4: dryness, and perhaps light flaking around the mouth and nose.',
+                    'Days 5 to 7: flaking ends and the skin feels smoother.',
+                    'After a week: most people go back to their usual routine, with sunscreen every day.',
+                ],
             },
             {
                 heading: 'In the days after',
@@ -282,13 +386,14 @@ export const posts: BlogPost[] = [
         category: 'Bridal',
         image: '/images/opt/gold-glow-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'Start early, try nothing new in the last two weeks, and keep the final days for gentle care and sleep. This plan works for brides and grooms.',
         sections: [
             {
                 heading: 'Three months before',
                 points: [
                     'Book a consultation and talk about your main concern: pimples, tan, pigmentation or hair fall.',
-                    'Start any peel or laser plan now, as these need several sessions and time to settle.',
+                    'Start any [peel](/peeling) or [laser](/laser-treatment) plan now, as these need several sessions and time to settle.',
                     'Begin a simple routine at home: cleanser, moisturiser and sunscreen.',
                 ],
             },
@@ -296,8 +401,8 @@ export const posts: BlogPost[] = [
                 heading: 'Two months before',
                 points: [
                     'Continue your sessions and keep out of strong sun.',
-                    'Try the facial you want for the wedding once, to see how your skin reacts.',
-                    'If you want keratin or smoothening, plan it now so your hair has time to settle.',
+                    'Try the facial you want for the wedding once, such as a [HydraFacial](/skin-care/hydrafacial-madurai), to see how your skin reacts.',
+                    'If you want [keratin](/hair-care/keratin-treatment-madurai) or smoothening, plan it now so your hair has time to settle.',
                 ],
             },
             {
@@ -315,6 +420,24 @@ export const posts: BlogPost[] = [
                     'Get your manicure and pedicure done before the mehndi, not after.',
                     'Do any waxing or threading a few days early, so redness can settle.',
                     'Drink water, eat simply and sleep well.',
+                ],
+            },
+            {
+                heading: 'For grooms',
+                points: [
+                    'Start the same cleanser, moisturiser and sunscreen routine three months before.',
+                    'If you get bumps after shaving, tell us early, as they need time to settle.',
+                    'Do not shave just before a facial. Leave about a day between them.',
+                    'Have your haircut and beard trim two or three days before the function.',
+                ],
+            },
+            {
+                heading: 'On the day',
+                points: [
+                    'Wash with your usual mild cleanser, then moisturiser and sunscreen before make-up.',
+                    'Eat something and keep water near you. Long functions are tiring.',
+                    'Carry blotting paper for sweat and oil, and press instead of rubbing.',
+                    'Take off all make-up before you sleep, however late it is.',
                 ],
             },
             {
@@ -336,6 +459,7 @@ export const posts: BlogPost[] = [
         category: 'Hands & Feet',
         image: '/images/opt/pedicure-treatment.webp',
         date: '2026-12-28',
+        updated: '2026-12-31',
         summary: 'Heels crack when dry, thick skin splits under your weight. Moisturiser every night, covered with socks, helps most people within a few weeks.',
         sections: [
             {
@@ -353,6 +477,17 @@ export const posts: BlogPost[] = [
                 ],
             },
             {
+                heading: 'Choosing a cream',
+                paragraphs: [
+                    'A normal body lotion is often too light for heels. Read the label and look for one of these.',
+                ],
+                points: [
+                    'Urea, at about 10 to 25 percent, softens thick skin and holds water in it.',
+                    'Lactic or salicylic acid loosens hard skin. Avoid it on open cracks, as it will sting.',
+                    'Petroleum jelly or shea butter seals the moisture in, so put it on last.',
+                ],
+            },
+            {
                 heading: 'What to avoid',
                 points: [
                     'Cutting hard skin with a blade. It can cause a deep wound.',
@@ -361,8 +496,15 @@ export const posts: BlogPost[] = [
                 ],
             },
             {
+                heading: 'Footwear makes a difference',
+                paragraphs: [
+                    'Open-backed sandals let the heel spread and dry out with each step. When your heels are cracked, choose footwear with a cushioned sole and a closed or strapped back for a few weeks.',
+                    'At home, wear soft slippers instead of walking barefoot on hard tiles, above all if you stand for long hours in the kitchen or at work.',
+                ],
+            },
+            {
                 heading: 'When a pedicure helps',
-                paragraphs: ['If the hard skin is thick, our Heel Peel Pedicure Spa softens and clears it so that your cream can work better. For general dryness, a Paraffin Pedicure is a relaxing choice.'],
+                paragraphs: ['If the hard skin is thick, our [Heel Peel Pedicure Spa](/body-care) softens and clears it so that your cream can work better. For general dryness, a Paraffin Pedicure is a relaxing choice.'],
             },
             {
                 heading: 'If you have diabetes',

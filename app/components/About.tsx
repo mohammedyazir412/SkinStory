@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import ArchPhoto from './ArchPhoto';
 import Reveal from './Reveal';
 
 const treatmentGroups = [
@@ -21,17 +22,7 @@ export default function About() {
                 <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
                     {/* Image Side */}
                     <Reveal from="left" className="w-full lg:w-5/12">
-                        <div className="relative w-full aspect-[3/4] max-w-md mx-auto">
-                            <div className="absolute inset-0 bg-gold-gradient opacity-20 transform rotate-3 rounded-2xl"></div>
-                            <div className="relative h-full w-full bg-white rounded-2xl overflow-hidden shadow-xl border border-white">
-                                <Image
-                                    src="/images/clinic-consultation-room.webp"
-                                    alt="Consultation room at Skin Story Aesthetic Clinic"
-                                    fill
-                                    className="object-cover hover:scale-105 transition-transform duration-700"
-                                />
-                            </div>
-                        </div>
+                        <ArchPhoto src="/images/clinic-consultation-room.webp" alt="Consultation room at Skin Story Aesthetic Clinic" className="aspect-[3/4]" />
                     </Reveal>
 
                     {/* Text Side */}

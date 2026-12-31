@@ -37,7 +37,7 @@ export default function Contact() {
                                         {href ? (
                                             <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="after:absolute after:inset-0 group-hover:text-gold-dark transition-colors">{text}</a>
                                         ) : (
-                                            <PhoneNumbers className="hover:text-gold-dark" mainClassName="text-lg text-charcoal" />
+                                            <PhoneNumbers className="hover:text-gold-dark" />
                                         )}
                                     </div>
                                 </div>

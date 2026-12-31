@@ -8,7 +8,9 @@ import FloatingContact from '../components/FloatingContact';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import Reveal from '../components/Reveal';
+import { imageAlt } from '../lib/imageAlt';
 import { pageMeta } from '../lib/seo';
+import { treatmentPath } from '../lib/treatments';
 
 export const metadata = pageMeta(
     "/services/",
@@ -107,7 +109,7 @@ export default function ServicesPage() {
                 <div className="container mx-auto px-5 sm:px-6 relative z-10">
                     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-5 lg:gap-16 lg:items-end">
                         <h1 className="hero-in text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[1.12]">
-                            Our Treatments
+                            Our Treatments{' '}
                             <span className="block text-gold-gradient-deep italic pb-2">in Madurai</span>
                         </h1>
                         <p className="hero-in text-gray-600 text-lg lg:text-xl leading-relaxed max-w-xl lg:pb-4" style={{ animationDelay: '0.15s' }}>
@@ -144,19 +146,22 @@ export default function ServicesPage() {
                             <section key={id} id={id} aria-labelledby={`${id}-title`} className="py-14 lg:py-20 grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
                                 <Reveal from={flipped ? 'right' : 'left'} className={flipped ? 'lg:order-2' : ''}>
                                     <div className={`relative aspect-[3/2] overflow-hidden shadow-xl ${flipped ? 'rounded-r-3xl rounded-l-3xl lg:rounded-r-[12rem]' : 'rounded-l-3xl rounded-r-3xl lg:rounded-l-[12rem]'}`}>
-                                        <Image src={image} alt="" fill className="object-cover hover:scale-105 transition-transform duration-1000" />
+                                        <Image src={image} alt={imageAlt(image)} fill className="object-cover hover:scale-105 transition-transform duration-1000" />
                                     </div>
                                 </Reveal>
                                 <Reveal delay={0.1}>
                                     <h2 id={`${id}-title`} className="text-4xl lg:text-5xl text-charcoal leading-tight">{title}</h2>
                                     <p className="mt-4 text-gray-600 text-lg leading-relaxed max-w-lg">{text}</p>
                                     <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-charcoal">
-                                        {treatments.map((name) => (
+                                        {treatments.map((name) => {
+                                            const page = treatmentPath(href, name);
+                                            return (
                                             <li key={name} className="flex items-baseline gap-3">
                                                 <span className="w-1.5 h-1.5 shrink-0 -translate-y-0.5 rounded-full bg-gold-primary" />
-                                                {name}
+                                                {page ? <Link href={page} className="underline decoration-gold-primary underline-offset-4 hover:text-gold-dark transition-colors">{name}</Link> : name}
                                             </li>
-                                        ))}
+                                            );
+                                        })}
                                     </ul>
                                     <Link href={href} className="group mt-8 inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-charcoal text-charcoal font-semibold hover:bg-gold-gradient hover:border-transparent transition-colors">
                                         View {title}

@@ -26,12 +26,12 @@ export default function Hero() {
 
             <div className="container mx-auto px-5 sm:px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center relative z-10">
                 <div>
-                    <p className="hero-in inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold-primary/30 shadow-sm text-sm text-charcoal font-medium">
+                    <h1 className="hero-in inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gold-primary/30 shadow-sm font-sans! text-sm text-charcoal font-medium">
                         <span className="w-2 h-2 rounded-full bg-gold-primary" />
-                        Skin, Hair &amp; Laser Clinic in Madurai
-                    </p>
+                        Skin, Hair &amp; Laser Clinic in Anna Nagar, Madurai
+                    </h1>
 
-                    <h1 className="mt-6 text-[2.75rem] sm:text-6xl xl:text-7xl text-charcoal leading-[1.12]">
+                    <p className="mt-6 font-serif text-[2.75rem] sm:text-6xl xl:text-7xl text-charcoal leading-[1.12]">
                         <span className="hero-in block" style={{ animationDelay: '0.1s' }}>Skin Story,</span>
                         <span className="hero-in block h-[1.3em] overflow-hidden whitespace-nowrap" style={{ animationDelay: '0.2s' }}>
                             <span key={wordIndex} className="word-in inline-block text-gold-gradient-deep italic pr-3 leading-[1.3]">
@@ -39,7 +39,7 @@ export default function Hero() {
                             </span>
                         </span>
                         <span className="hero-in block" style={{ animationDelay: '0.3s' }}>of Beauty Retold.</span>
-                    </h1>
+                    </p>
 
                     <p className="hero-in mt-6 text-gray-600 text-lg max-w-lg leading-relaxed" style={{ animationDelay: '0.4s' }}>
                         Care for pimples, pigmentation, sun tan, hair fall and more, planned around you at our clinic in Anna Nagar.
@@ -61,21 +61,29 @@ export default function Hero() {
                 </div>
 
                 {/* Not faded in: this is the largest item on screen, so it should show straight away */}
-                <div className="relative w-full max-w-md mx-auto lg:mr-0 aspect-[4/5] lg:aspect-auto lg:h-[min(620px,72vh)]">
-                    <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[10rem] rounded-b-[2.5rem] border border-gold-primary/50" />
-                    <div className="relative h-full w-full rounded-t-[10rem] rounded-b-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
-                        <Image
-                            src="/images/clinic-reception.webp"
-                            alt="Reception at Skin Story Aesthetic Clinic in Madurai"
-                            fill
-                            preload
-                            fetchPriority="high"
-                            className="object-cover slow-zoom"
-                        />
+                <div className="relative w-full max-w-md lg:max-w-lg mx-auto lg:mr-0 aspect-[4/5] lg:aspect-auto lg:h-[min(640px,74vh)]">
+                    {/* Main photo in an arch, with a fine gold line around it */}
+                    <div className="absolute inset-y-0 right-0 left-[14%] rounded-t-[16rem] rounded-b-[2rem] border border-gold-primary p-2.5 sm:p-3">
+                        <div className="relative h-full w-full overflow-hidden rounded-t-[16rem] rounded-b-3xl shadow-2xl shadow-gold-dark/25">
+                            <Image
+                                src="/images/clinic-reception.webp"
+                                alt="Reception at Skin Story Aesthetic Clinic in Madurai"
+                                fill
+                                preload
+                                fetchPriority="high"
+                                className="object-cover object-[35%_center] slow-zoom"
+                            />
+                        </div>
                     </div>
-                    <div className="float absolute bottom-10 -left-2 sm:-left-10 bg-white px-5 py-4 rounded-2xl shadow-xl z-10">
-                        <p className="font-serif font-bold text-2xl text-charcoal leading-none">03+ Years</p>
-                        <p className="mt-1.5 text-sm text-gray-600">Of Clinical Excellence</p>
+
+                    <div className="absolute bottom-8 left-0 w-[31%] aspect-[4/5] overflow-hidden rounded-2xl border-4 border-white shadow-xl">
+                        <Image src="/images/clinic-consultation-room.webp" alt="Consultation room at Skin Story Aesthetic Clinic" fill className="object-cover object-bottom" />
+                    </div>
+
+                    <div className="absolute top-2 left-0 sm:top-6 flex h-28 w-28 sm:h-36 sm:w-36 flex-col items-center justify-center rounded-full bg-gold-gradient text-center text-charcoal shadow-xl shadow-gold-dark/25">
+                        <span aria-hidden="true" className="absolute inset-1.5 rounded-full border border-charcoal/30" />
+                        <p className="font-serif lining-nums font-bold text-3xl sm:text-4xl leading-none">03+</p>
+                        <p className="mt-1 text-xs sm:text-sm font-medium leading-tight">Years of Clinical<br />Excellence</p>
                     </div>
                 </div>
             </div>

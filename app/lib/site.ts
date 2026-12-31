@@ -6,11 +6,14 @@ export const site = {
     ],
     whatsappHref: 'https://wa.me/917418623366',
     email: 'skinstoryaesthetics@gmail.com',
-    mapHref: 'https://maps.google.com/?q=80+Feet+Road+Anna+Nagar+Madurai',
-    mapEmbed: 'https://maps.google.com/maps?q=80+Feet+Road,+Anna+Nagar,+Madurai,+Tamil+Nadu+625020&z=16&output=embed',
-    instagram: 'https://www.instagram.com/skinstoryaesthetic?gwpx=MTM1dGx4a2J1ejV6Zw==',
+    /** The clinic's own Google listing, so visitors see its name, photos and reviews */
+    mapHref: 'https://maps.google.com/?cid=16748555108546336443',
+    mapEmbed: 'https://maps.google.com/maps?cid=16748555108546336443&output=embed',
+    instagram: 'https://www.instagram.com/skinstoryaesthetic/',
     /** Behold.so JSON feed address, for example https://feeds.behold.so/abc123. Leave empty to show clinic photos. */
     instagramFeed: '',
+    /** Google Analytics 4 measurement ID, for example G-ABC123XYZ. Leave empty to keep analytics off. */
+    gaId: '',
     facebook: 'https://www.facebook.com/share/1f1cpwMugd/?mibextid=wwXIfr',
 };
 

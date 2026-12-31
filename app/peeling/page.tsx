@@ -5,6 +5,7 @@ export const metadata = pageMeta(
     "/peeling/",
     "Chemical Peel Treatment in Madurai | Skin Story",
     "Mandelic, salicylic, glycolic, pigment and lip peels for pimples, dark spots and dull skin at Skin Story Aesthetic Clinic, Anna Nagar, Madurai.",
+    "peel-off-mask-treatment",
 );
 
 const treatments: Treatment[] = [

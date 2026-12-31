@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { User, Phone, Sparkles, ChevronRight, Calendar, Clock, AlertCircle } from 'lucide-react';
 import Toast, { type ToastMessage } from './Toast';
 import WhatsAppStep from './WhatsAppStep';
+import { trackLead } from '../lib/analytics';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AppointmentForm() {
@@ -74,6 +75,7 @@ export default function AppointmentForm() {
         const message = `New Appointment Request! \n\nName: ${formData.name}\nPhone: ${formData.phone}\nService: ${formData.service}\nTreatments: ${formData.treatments.join(', ')}\nDate: ${formData.date}\nTime: ${formData.time}\n\nPlease confirm this appointment.`;
         const url = `https://wa.me/917418623366?text=${encodeURIComponent(message)}`;
         setWhatsappUrl(url);
+        trackLead('booking_form');
         setToast({ type: 'success', title: 'Your request is ready', text: 'Press Send in WhatsApp to finish.' });
 
         // Browsers block new tabs that open long after the click, so keep this short. The "Open WhatsApp" button is there if it is blocked.

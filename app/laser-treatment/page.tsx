@@ -8,6 +8,7 @@ export const metadata = pageMeta(
     "/laser-treatment/",
     "Laser Skin Treatment in Madurai | Skin Story, Anna Nagar",
     "Laser treatment for pigmentation, dark spots, uneven tone and fine lines at Skin Story Aesthetic Clinic, Anna Nagar, Madurai. Consultation first.",
+    "laser-whitening-treatment",
 );
 
 const treatments: Treatment[] = [

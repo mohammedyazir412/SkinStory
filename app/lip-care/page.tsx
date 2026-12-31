@@ -5,6 +5,7 @@ export const metadata = pageMeta(
     "/lip-care/",
     "Lip Pigmentation Treatment in Madurai | Skin Story",
     "Dark lips, lip pigmentation, dryness and peeling treated at Skin Story Aesthetic Clinic, 80 Feet Road, Anna Nagar, Madurai. Call 74186 23366.",
+    "lip-lightening-treatment",
 );
 
 const treatments: Treatment[] = [

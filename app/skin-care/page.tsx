@@ -5,6 +5,7 @@ export const metadata = pageMeta(
     "/skin-care/",
     "Skin Care Treatment in Madurai | Skin Story, Anna Nagar",
     "Pimple, tan removal, dark neck, anti-ageing, HydraFacial and facial treatments at Skin Story Aesthetic Clinic, Anna Nagar, Madurai. Call 74186 23366.",
+    "advance-clean-up",
 );
 
 const treatments: Treatment[] = [
@@ -12,7 +13,7 @@ const treatments: Treatment[] = [
         id: 1,
         title: "HydraFacial",
         description: "A deep-cleansing facial that exfoliates, clears the pores and hydrates in one sitting. A popular choice before a wedding or function.",
-        image: "/images/opt/hydrafacial.webp"
+        image: "/images/clinic-consultation-room.webp"
     },
     {
         id: 2,

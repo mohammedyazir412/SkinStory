@@ -44,9 +44,9 @@ export default function BlogPage() {
                 <div className="absolute -top-32 -right-32 w-[36rem] h-[36rem] bg-gold-light/40 rounded-full blur-3xl" />
                 <div className="container mx-auto px-5 sm:px-6 relative z-10">
                     <div className="grid lg:grid-cols-[1.4fr_1fr] gap-5 lg:gap-16 lg:items-end">
-                        <h1 className="hero-in text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[1.12]">
-                            Skin &amp; Hair
-                            <span className="block text-gold-gradient-deep italic pb-2">Stories</span>
+                        <h1 className="hero-in text-5xl md:text-6xl lg:text-6xl text-charcoal leading-[1.12]">
+                            Skin &amp; Hair Care Tips{' '}
+                            <span className="block text-gold-gradient-deep italic pb-2">from Skin Story</span>
                         </h1>
                         <p className="hero-in text-gray-600 text-lg lg:text-xl leading-relaxed max-w-xl lg:pb-4" style={{ animationDelay: '0.15s' }}>
                             Simple advice from our clinic in Madurai, for our sun, our water and our skin.

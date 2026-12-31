@@ -38,10 +38,10 @@ export default function Footer() {
                 </div>
 
                 <div className="px-5 sm:px-10 lg:px-16 py-14 lg:py-20 max-w-4xl">
-                    <div className="grid sm:grid-cols-[2fr_1fr] gap-10">
+                    <div className="grid sm:grid-cols-2 gap-10">
                         <nav aria-labelledby="footer-services">
                             <h2 id="footer-services" className={headingClass}>Our Services</h2>
-                            <ul className="grid grid-cols-2 gap-x-6">
+                            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-6">
                                 {serviceLinks.map(({ title, path }) => (
                                     <li key={path}><Link href={path} className={linkClass}>{title}</Link></li>
                                 ))}
@@ -57,13 +57,13 @@ export default function Footer() {
                         </nav>
                     </div>
 
-                    <div className="mt-10 pt-10 border-t border-gold-primary/25 grid sm:grid-cols-[2fr_1fr] gap-10">
+                    <div className="mt-10 pt-10 border-t border-gold-primary/25 grid sm:grid-cols-2 gap-10">
                         <div>
                             <h2 className={headingClass}>Visit Us</h2>
                             <a href={site.mapHref} target="_blank" rel="noopener noreferrer" className="inline-block leading-relaxed text-[#EDE6DA] hover:text-gold-light transition-colors">
                                 80 Feet Road Anna Nagar,<br />Madurai, Tamil Nadu 625020
                             </a>
-                            <div className="mt-3"><PhoneNumbers className="hover:text-gold-light" mainClassName="text-2xl text-white" /></div>
+                            <div className="mt-3"><PhoneNumbers className="hover:text-gold-light" /></div>
                             <a href={`mailto:${site.email}`} className="mt-1 block w-fit py-1 break-all text-[#EDE6DA] hover:text-gold-light transition-colors">{site.email}</a>
                         </div>
                         <div>
@@ -77,7 +77,8 @@ export default function Footer() {
 
             <div className="bg-gold-gradient">
                 <p className="px-20 sm:px-24 py-5 text-center text-sm text-charcoal">
-                    © {new Date().getFullYear()} Skin Story Aesthetic Clinic. All rights reserved.
+                    © {Math.max(2027, new Date().getFullYear())} Skin Story Aesthetic Clinic. All rights reserved.{' '}
+                    <Link href="/privacy-policy" className="inline-block font-semibold underline underline-offset-4 sm:ml-3">Privacy Policy</Link>
                 </p>
             </div>
         </footer>

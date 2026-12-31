@@ -12,12 +12,22 @@
   </FilesMatch>
 </IfModule>
 
-# Send visitors who arrive over http to https
+# One address for every page
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # www to non-www
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://skinstoryaesthetics.com%{REQUEST_URI} [R=301,L]
+
+  # http to https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # /index.html to /
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 
   # The academy page moved
   RewriteRule ^academy/?$ /k2-academy/ [L,R=301]

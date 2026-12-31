@@ -21,7 +21,7 @@ export const metadata = pageMeta(
 
 const details: { title: string; text: ReactNode; Icon: typeof Phone; action?: { label: string; href: string } }[] = [
     { title: 'Visit Us', text: <>80 Feet Road Anna Nagar,<br />Madurai, Tamil Nadu 625020</>, Icon: MapPin, action: { label: 'Get directions', href: site.mapHref } },
-    { title: 'Call Us', text: <PhoneNumbers className="hover:text-gold-dark" mainClassName="text-lg text-charcoal" />, Icon: Phone },
+    { title: 'Call Us', text: <PhoneNumbers className="hover:text-gold-dark" />, Icon: Phone },
     { title: 'Email Us', text: site.email, Icon: Mail, action: { label: 'Send email', href: `mailto:${site.email}` } },
     { title: 'Working Hours', text: <>Mon - Sat: 10 AM - 7 PM<br />Sunday: By Appointment</>, Icon: Clock },
 ];
@@ -55,12 +55,12 @@ export default function ContactPage() {
             <section className="relative overflow-hidden pt-32 pb-12 lg:pt-44 lg:pb-16">
                 <div className="absolute -top-32 -right-32 w-[36rem] h-[36rem] bg-gold-light/40 rounded-full blur-3xl" />
                 <div className="container mx-auto px-5 sm:px-6 relative z-10">
-                    <h1 className="hero-in text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[1.12]">
-                        Let&apos;s Start Your
-                        <span className="block text-gold-gradient-deep italic pb-2">Beauty Journey</span>
+                    <h1 className="hero-in text-5xl md:text-6xl lg:text-6xl text-charcoal leading-[1.12]">
+                        Contact Skin Story{' '}
+                        <span className="block text-gold-gradient-deep italic pb-2">Aesthetic Clinic, Anna Nagar</span>
                     </h1>
                     <p className="hero-in mt-5 text-gray-600 text-lg lg:text-xl leading-relaxed max-w-xl" style={{ animationDelay: '0.15s' }}>
-                        Have a question or want to book a visit to our Anna Nagar clinic in Madurai? Call, WhatsApp or send us a message.
+                        Let&apos;s start your beauty journey. Have a question or want to book a visit to our Anna Nagar clinic in Madurai? Call, WhatsApp or send us a message.
                     </p>
                 </div>
             </section>

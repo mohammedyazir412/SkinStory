@@ -13,7 +13,7 @@ const WhatsAppIcon = () => (
 );
 
 const actions = [
-    { label: 'Email Us', href: 'mailto:contact@skinstory.com', icon: <Mail className="text-red-500" size={20} /> },
+    { label: 'Email Us', href: `mailto:${site.email}`, icon: <Mail className="text-red-500" size={20} /> },
     { label: 'Call Us', href: site.phoneHref, icon: <Phone className="text-green-600" size={20} /> },
     { label: 'Chat on WhatsApp', href: whatsappHref, icon: <WhatsAppIcon /> },
 ];

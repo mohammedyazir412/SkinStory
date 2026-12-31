@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Jost, Cinzel_Decorative } from "next/font/google"; // Changed fonts
+import Analytics from "./components/Analytics";
 import JsonLd from "./components/JsonLd";
 import PageLoader from "./components/PageLoader";
 import { baseUrl, clinicSchema } from "./lib/seo";
@@ -47,6 +48,7 @@ export default function RootLayout({
         <JsonLd data={clinicSchema} />
         <PageLoader />
         {children}
+        <Analytics />
       </body>
     </html>
   );

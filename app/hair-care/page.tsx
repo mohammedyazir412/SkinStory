@@ -5,6 +5,7 @@ export const metadata = pageMeta(
     "/hair-care/",
     "Hair Fall & Keratin Treatment in Madurai | Skin Story",
     "Hair fall, dandruff, hair spa, keratin, smoothening and rebonding treatments at Skin Story Aesthetic Clinic, Anna Nagar, Madurai. Call 74186 23366.",
+    "hair-spa-treatment",
 );
 
 const treatments: Treatment[] = [

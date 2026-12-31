@@ -5,6 +5,7 @@ export const metadata = pageMeta(
     "/body-care/",
     "Manicure & Pedicure in Madurai | Skin Story, Anna Nagar",
     "Spa pedicure, manicure, tan removal, paraffin and cracked heel care for hands and feet at Skin Story Aesthetic Clinic, Anna Nagar, Madurai.",
+    "spa-manicure-treatment",
 );
 
 const treatments: Treatment[] = [

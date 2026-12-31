@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { User, Phone, Mail, MessageSquare, ChevronRight, AlertCircle } from 'lucide-react';
 import Toast, { type ToastMessage } from './Toast';
 import WhatsAppStep from './WhatsAppStep';
+import { trackLead } from '../lib/analytics';
 
 export default function ContactForm() {
     const [formData, setFormData] = useState<{
@@ -57,6 +58,7 @@ export default function ContactForm() {
         const message = `New Contact Inquiry! \n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email || 'Not provided'}\n\nMessage:\n${formData.message}\n\nPlease respond at your earliest convenience.`;
         const url = `https://wa.me/917418623366?text=${encodeURIComponent(message)}`;
         setWhatsappUrl(url);
+        trackLead('contact_form');
         setToast({ type: 'success', title: 'Your message is ready', text: 'Press Send in WhatsApp to finish.' });
 
         // Browsers block new tabs that open long after the click, so keep this short. The "Open WhatsApp" button is there if it is blocked.
