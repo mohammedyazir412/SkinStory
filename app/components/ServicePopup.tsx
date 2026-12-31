@@ -23,21 +23,21 @@ const services = [
         title: 'Hair Solutions',
         icon: HairCareIcon,
         href: '/hair-care',
-        description: 'Restoration & Growth'
+        description: 'Hair Fall, Spa & Keratin'
     },
     {
         id: 'body',
         title: 'Body Treatment',
         icon: FemaleDoctorIcon,
         href: '/body-care',
-        description: 'Sculpting & Toning'
+        description: 'Manicure & Pedicure'
     },
     {
         id: 'lip',
         title: 'Lip Treatment',
         icon: LipCareIcon,
         href: '/lip-care',
-        description: 'Fillers & Tinting'
+        description: 'Lightening & Hydration'
     },
     {
         id: 'laser',

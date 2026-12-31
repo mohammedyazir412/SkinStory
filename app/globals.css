@@ -95,6 +95,58 @@
   transition: transform 0.7s ease-out;
 }
 
+/* Scrolling strip of treatments under the home page hero */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 55s linear infinite;
+}
+
+/* The ends fade into the strip's own colour */
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: clamp(2rem, 9vw, 9rem);
+  background: linear-gradient(90deg, #2D2926, rgb(45 41 38 / 0));
+  pointer-events: none;
+}
+
+.ticker::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* For visitors who turn motion off: stands still and can be swiped */
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .ticker-copy,
+  .ticker::before,
+  .ticker::after {
+    display: none;
+  }
+}
+
 /* Entrance animations */
 @keyframes hero-in {
   from {

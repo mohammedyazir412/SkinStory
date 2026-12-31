@@ -5,6 +5,7 @@ import { User, Phone, Mail, MessageSquare, ChevronRight, AlertCircle } from 'luc
 import Toast, { type ToastMessage } from './Toast';
 import WhatsAppStep from './WhatsAppStep';
 import { trackLead } from '../lib/analytics';
+import { cleanName, cleanPhone } from '../lib/formInput';
 
 export default function ContactForm() {
     const [formData, setFormData] = useState<{
@@ -91,7 +92,7 @@ export default function ContactForm() {
                         autoComplete="name"
                         value={formData.name}
                         onChange={(e) => {
-                            const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+                            const val = cleanName(e.target.value);
                             setFormData({ ...formData, name: val });
                             if (errors.name) setErrors({ ...errors, name: undefined });
                         }}
@@ -113,7 +114,7 @@ export default function ContactForm() {
                         autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => {
-                            const val = e.target.value.replace(/\D/g, '');
+                            const val = cleanPhone(e.target.value);
                             setFormData({ ...formData, phone: val });
                             if (errors.phone) setErrors({ ...errors, phone: undefined });
                         }}

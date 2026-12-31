@@ -5,6 +5,7 @@ import { User, Phone, Sparkles, ChevronRight, Calendar, Clock, AlertCircle } fro
 import Toast, { type ToastMessage } from './Toast';
 import WhatsAppStep from './WhatsAppStep';
 import { trackLead } from '../lib/analytics';
+import { cleanName, cleanPhone } from '../lib/formInput';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AppointmentForm() {
@@ -120,7 +121,7 @@ export default function AppointmentForm() {
                         autoComplete="name"
                         value={formData.name}
                         onChange={(e) => {
-                            const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+                            const val = cleanName(e.target.value);
                             setFormData({ ...formData, name: val });
                             if (errors.name) setErrors({ ...errors, name: undefined });
                         }}
@@ -142,7 +143,7 @@ export default function AppointmentForm() {
                         autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => {
-                            const val = e.target.value.replace(/\D/g, '');
+                            const val = cleanPhone(e.target.value);
                             setFormData({ ...formData, phone: val });
                             if (errors.phone) setErrors({ ...errors, phone: undefined });
                         }}

@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import TreatmentTicker from './components/TreatmentTicker';
 import ServiceGrid from './components/ServiceGrid';
 import About from './components/About';
 import Faq from './components/Faq';
@@ -52,6 +53,7 @@ export default function Home() {
     <main className="min-h-screen bg-cream">
       <Navbar />
       <Hero />
+      <TreatmentTicker />
       <ServiceGrid />
       <About />
       <Faq items={faqs} />

@@ -53,7 +53,14 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
+
+      # Lets Next.js reuse work from the last build
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('package-lock.json') }}-
 
       - name: Build
         run: npx next build --webpack
@@ -65,24 +72,15 @@ jobs:
           done
           echo "${{ github.sha }}" > out/version.txt
 
-      # Pinned to the exact v4.4.0 commit, because this step receives the FTP password
+      # Sends only new and changed files, several at a time. The server's own .htaccess is left alone here:
+      # the last step adds our settings to it.
       - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./out/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
-          dry-run: ${{ env.DRY_RUN }}
-          timeout: 120000
-          # .htaccess is left out so the server's own copy is never overwritten. The last step adds our settings to it.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/.htaccess
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: node .github/scripts/upload.mjs
 
       - name: Confirm the live site was updated
         if: env.DRY_RUN != 'true'

@@ -21,7 +21,7 @@ export default function Hero() {
     }, []);
 
     return (
-        <section className="relative lg:min-h-[92vh] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden bg-cream">
+        <section className="relative lg:min-h-[calc(100svh-4rem)] flex items-center pt-28 pb-16 lg:pb-10 overflow-hidden bg-cream">
             <div className="absolute -top-32 -right-32 w-[36rem] h-[36rem] bg-gold-light/40 rounded-full blur-3xl" />
 
             <div className="container mx-auto px-5 sm:px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center relative z-10">
@@ -61,7 +61,7 @@ export default function Hero() {
                 </div>
 
                 {/* Not faded in: this is the largest item on screen, so it should show straight away */}
-                <div className="relative w-full max-w-md lg:max-w-lg mx-auto lg:mr-0 aspect-[4/5] lg:aspect-auto lg:h-[min(640px,74vh)]">
+                <div className="relative w-full max-w-md lg:max-w-lg mx-auto lg:mr-0 aspect-[4/5] lg:aspect-auto lg:h-[min(640px,68vh)]">
                     {/* Main photo in an arch, with a fine gold line around it */}
                     <div className="absolute inset-y-0 right-0 left-[14%] rounded-t-[16rem] rounded-b-[2rem] border border-gold-primary p-2.5 sm:p-3">
                         <div className="relative h-full w-full overflow-hidden rounded-t-[16rem] rounded-b-3xl shadow-2xl shadow-gold-dark/25">
